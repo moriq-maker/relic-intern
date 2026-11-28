@@ -12,6 +12,7 @@ import BookComplete from '@/pages/tourist/BookComplete'
 import Reservations from '@/pages/tourist/Reservations'
 import ReservationDetail from '@/pages/tourist/ReservationDetail'
 import { SpotDetail, SpotList } from '@/pages/tourist/Spots'
+import Credits from '@/pages/tourist/Credits'
 import MyPage from '@/pages/tourist/MyPage'
 import Dashboard from '@/pages/operator/Dashboard'
 import Bookings from '@/pages/operator/Bookings'
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="reservations" element={<Reservations />} />
           <Route path="reservations/:id" element={<ReservationDetail />} />
           <Route path="mypage" element={<MyPage />} />
+          <Route path="credits" element={<Credits />} />
         </Route>
 
         <Route path="operator" element={<OperatorLayout />}>

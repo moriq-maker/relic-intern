@@ -3,6 +3,10 @@
  * ※ すべてデモ用サンプルです。実在の運行状況・料金・施設情報とは異なります。
  */
 import type { Area, Driver, Operator, Place, Tourist } from '@/types'
+import credits from './photoCredits.json'
+
+/** 写真があるIDだけ /public/photos/<id>.jpg を返す。出典は photoCredits.json */
+export const photoOf = (id: string): string | undefined => ((credits as Record<string, unknown>)[id] ? `/photos/${id}.jpg` : undefined)
 
 export const operators: Operator[] = [
   {
@@ -35,7 +39,7 @@ export const operators: Operator[] = [
   },
 ]
 
-export const areas: Area[] = [
+const areasRaw: Area[] = [
   {
     id: 'a-ohara',
     name: '大原・港エリア',
@@ -82,7 +86,7 @@ export const areas: Area[] = [
   },
 ]
 
-export const places: Place[] = [
+const placesRaw: Place[] = [
   // --- 駅 ---
   { id: 'p-ohara-st', name: '大原駅', category: 'station', areaId: 'a-ohara', lat: 35.2536, lng: 140.3897, address: 'いすみ市大原（JR外房線・いすみ鉄道）', description: 'JR外房線といすみ鉄道が乗り入れる、いすみ市の玄関口。', scene: 'station', tags: ['JR外房線', 'いすみ鉄道'], recommended: false, pickupEnabled: true },
   { id: 'p-taito-st', name: '太東駅', category: 'station', areaId: 'a-taito', lat: 35.3042, lng: 140.4172, address: 'いすみ市岬町（JR外房線）', description: '太東海岸や灯台の最寄り駅。', scene: 'station', tags: ['JR外房線'], recommended: false, pickupEnabled: true },
@@ -122,6 +126,9 @@ export const places: Place[] = [
   { id: 'p-koimin', name: '古民家の宿 縁（えにし）', category: 'lodging', areaId: 'a-kuniyoshi', lat: 35.2763, lng: 140.3481, address: 'いすみ市（デモ）', description: '1日1組限定の古民家一棟貸し。囲炉裏のある暮らしを体験。', scene: 'cafe', tags: ['古民家', '一棟貸し'], recommended: true, pickupEnabled: true },
   { id: 'p-glamp', name: 'いすみ里山グランピング', category: 'lodging', areaId: 'a-kuniyoshi', lat: 35.2992, lng: 140.3162, address: 'いすみ市（デモ）', description: '森の中のテントヴィラ。満天の星空とバーベキュー。', scene: 'forest', tags: ['グランピング', '星空'], recommended: true, pickupEnabled: true },
 ]
+
+export const areas: Area[] = areasRaw.map((a) => ({ ...a, photoUrl: photoOf(a.id) }))
+export const places: Place[] = placesRaw.map((p) => ({ ...p, photoUrl: photoOf(p.id) }))
 
 export const tourists: Tourist[] = [
   { id: 't-1', name: '佐藤 美咲', email: 'misaki@example.com', phone: '090-0000-1111', homeCity: '東京都' },

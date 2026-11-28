@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BedDouble, ChevronRight, Clock, Landmark, Utensils } from 'lucide-react'
 import { useDb } from '@/services/db'
+import { photoOf } from '@/data/master'
 import { Badge } from '@/components/ui/badge'
 import { SceneImage } from '@/components/common/SceneImage'
 import { BookingBadge } from '@/components/common/status'
@@ -42,7 +43,7 @@ export default function Home() {
       {/* ヒーロー + 検索 */}
       <section className="relative lg:mt-5 lg:overflow-hidden lg:rounded-md">
         <div className="relative h-40 sm:h-52 lg:h-[570px]">
-          <SceneImage kind="lighthouse" />
+          <SceneImage kind="lighthouse" photoUrl={photoOf('hero')} alt="太東崎の海を望む景色" />
           <div className="absolute left-0 top-4 w-[62%] max-w-[300px] lg:top-10 lg:w-auto lg:max-w-none lg:pl-[430px]">
             <div className="bg-red-600 py-2 pl-4 pr-8 text-white shadow-sm [clip-path:polygon(0_0,100%_0,88%_100%,0_100%)] lg:py-3 lg:pl-6 lg:pr-14">
               <p className="text-[11px] font-bold lg:text-sm">送迎で行く</p>
@@ -90,7 +91,7 @@ export default function Home() {
         <ul className="grid gap-3 lg:grid-cols-4">
           {areas.map((a) => (
             <li key={a.id} className="flex gap-3 overflow-hidden rounded-md border bg-card lg:block">
-              <div className="h-20 w-28 shrink-0 lg:h-32 lg:w-auto"><SceneImage kind={a.scene} /></div>
+              <div className="h-20 w-28 shrink-0 lg:h-32 lg:w-auto"><SceneImage kind={a.scene} photoUrl={a.photoUrl} alt={a.name} /></div>
               <div className="min-w-0 flex-1 p-2.5 lg:p-3">
                 <p className="flex flex-wrap items-center gap-1.5 text-sm font-bold">{a.name}{a.status === 'active' ? <Badge tone="green">運行中</Badge> : <Badge tone="amber">準備中</Badge>}</p>
                 <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{a.description}</p>

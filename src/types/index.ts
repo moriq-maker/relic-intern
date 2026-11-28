@@ -23,6 +23,7 @@ export interface Area {
   /** 定休曜日 0=日 ... 6=土 */
   closedWeekdays: number[]
   scene: SceneKind
+  photoUrl?: string
 }
 
 export interface Place {
