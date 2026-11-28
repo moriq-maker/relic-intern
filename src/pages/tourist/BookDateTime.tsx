@@ -1,0 +1,136 @@
+import { useMemo } from 'react'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { ArrowLeft, Minus, Plus, Users } from 'lucide-react'
+import { useDb } from '@/services/db'
+import { Button } from '@/components/ui/button'
+import { Alert } from '@/components/ui/alert'
+import { Textarea } from '@/components/ui/form'
+import { Stepper } from '@/components/common/misc'
+import { calcFare, listSlots, type Slot } from '@/lib/domain'
+import { addDays, toISODate, parseISODate, yen } from '@/lib/format'
+import { cn } from '@/lib/utils'
+import { useDraft } from './draft'
+import { BOOK_STEPS } from './BookRoute'
+
+const WD = ['日', '月', '火', '水', '木', '金', '土']
+
+const slotLabel: Record<Slot['status'], string> = { available: '空きあり', few: '残りわずか', full: '満席', soon: '受付終了', closed: '休運' }
+
+export default function BookDateTime() {
+  const db = useDb()
+  const { draft, patch } = useDraft()
+  const nav = useNavigate()
+  const from = db.places.find((p) => p.id === draft.pickupId)
+  const to = db.places.find((p) => p.id === draft.destinationId)
+  const area = db.areas.find((a) => a.id === from?.areaId)
+
+  const days = useMemo(() => Array.from({ length: 14 }, (_, i) => toISODate(addDays(new Date(), i))), [])
+  const slots = useMemo(() => (area ? listSlots(db, area, draft.date, draft.passengers) : []), [db, area, draft.date, draft.passengers])
+  const nextAvailable = useMemo(() => {
+    if (!area) return undefined
+    return days.find((d) => d > draft.date && listSlots(db, area, d, draft.passengers).some((s) => s.status === 'available' || s.status === 'few'))
+  }, [db, area, days, draft.date, draft.passengers])
+
+  if (!from || !to || !area) return <Navigate to="/book/route" replace />
+
+  const quote = calcFare(from, to, draft.passengers)
+  const bookable = slots.filter((s) => s.status === 'available' || s.status === 'few')
+  const dayClosed = slots.length > 0 && slots.every((s) => s.status === 'closed')
+  const dayFull = !dayClosed && slots.length > 0 && bookable.length === 0
+  const selected = slots.find((s) => s.time === draft.time)
+  const valid = selected && (selected.status === 'available' || selected.status === 'few')
+
+  return (
+    <div className="px-4 pb-32 pt-5 sm:px-8">
+      <Stepper steps={BOOK_STEPS} current={1} />
+      <button onClick={() => nav('/book/route')} className="mt-5 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" />行き先を変更する
+      </button>
+      <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-sm"><b>{from.name}</b> → <b>{to.name}</b></p>
+
+      <h2 className="mb-2 mt-6 font-bold">乗車日</h2>
+      <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" role="listbox" aria-label="乗車日">
+        {days.map((d) => {
+          const dt = parseISODate(d)
+          const wd = dt.getDay()
+          const closed = area.closedWeekdays.includes(wd)
+          const active = d === draft.date
+          return (
+            <li key={d} className="shrink-0">
+              <button
+                role="option"
+                aria-selected={active}
+                onClick={() => patch({ date: d, time: undefined })}
+                className={cn(
+                  'flex h-[72px] w-14 flex-col items-center justify-center rounded-xl border text-sm',
+                  active ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:bg-muted',
+                  closed && !active && 'opacity-50',
+                )}
+              >
+                <span className={cn('text-[11px]', !active && wd === 0 && 'text-destructive', !active && wd === 6 && 'text-sky-700')}>{WD[wd]}</span>
+                <span className="text-lg font-bold leading-tight">{dt.getDate()}</span>
+                <span className="text-[10px]">{closed ? '休運' : `${dt.getMonth() + 1}月`}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+
+      <h2 className="mb-2 mt-5 font-bold">ご利用人数</h2>
+      <div className="flex items-center gap-4">
+        <div className="inline-flex items-center rounded-xl border bg-card">
+          <button aria-label="人数を減らす" disabled={draft.passengers <= 1} onClick={() => patch({ passengers: draft.passengers - 1, time: undefined })} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><Minus className="h-4 w-4" /></button>
+          <span className="flex w-16 items-center justify-center gap-1.5 text-lg font-bold"><Users className="h-4 w-4 text-muted-foreground" />{draft.passengers}</span>
+          <button aria-label="人数を増やす" disabled={draft.passengers >= 6} onClick={() => patch({ passengers: draft.passengers + 1, time: undefined })} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><Plus className="h-4 w-4" /></button>
+        </div>
+        <p className="text-xs text-muted-foreground">最大6名まで。3名以上は人数に応じた加算があります。</p>
+      </div>
+
+      <h2 className="mb-2 mt-6 flex items-baseline justify-between font-bold">
+        乗車時間
+        <span className="text-xs font-normal text-muted-foreground">運行時間 {area.serviceStart}〜{area.serviceEnd}</span>
+      </h2>
+      {dayClosed && <Alert tone="warning" title="この日は運休日です" className="mb-3">{area.name}の定休日のため、予約できません。別の日をお選びください。</Alert>}
+      {dayFull && (
+        <Alert tone="warning" title="この日は満席です" className="mb-3" action={nextAvailable ? <Button size="sm" variant="outline" onClick={() => patch({ date: nextAvailable, time: undefined })}>次の空き日へ</Button> : undefined}>
+          ご希望の人数で空いている時間がありません。{nextAvailable ? '空きのある日をご案内します。' : '別の日をお試しください。'}
+        </Alert>
+      )}
+      {!dayClosed && !dayFull && slots.every((s) => s.status === 'soon') && <Alert tone="info" className="mb-3">運行の2時間前を過ぎているため、この日の予約は締め切られています。</Alert>}
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+        {slots.map((s) => {
+          const ok = s.status === 'available' || s.status === 'few'
+          const active = draft.time === s.time
+          return (
+            <button
+              key={s.time}
+              disabled={!ok}
+              aria-pressed={active}
+              onClick={() => patch({ time: s.time })}
+              className={cn(
+                'flex h-16 flex-col items-center justify-center rounded-lg border',
+                active ? 'border-primary bg-primary text-primary-foreground' : ok ? 'bg-card hover:border-primary' : 'bg-muted/60 text-muted-foreground',
+              )}
+            >
+              <span className={cn('text-base font-bold tabular-nums', !ok && 'line-through decoration-1')}>{s.time}</span>
+              <span className={cn('text-[11px]', !active && s.status === 'few' && 'font-bold text-accent', !active && s.status === 'full' && 'font-bold text-destructive')}>{slotLabel[s.status]}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <h2 className="mb-2 mt-6 font-bold">ドライバーへの連絡事項<span className="ml-1.5 text-xs font-normal text-muted-foreground">任意</span></h2>
+      <Textarea value={draft.note} onChange={(e) => patch({ note: e.target.value })} placeholder="例：大きな荷物があります／ベビーカーを使用します" maxLength={200} />
+
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t bg-card">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+          <div>
+            <p className="text-xs text-muted-foreground">{valid ? `${draft.date.slice(5).replace('-', '/')} ${draft.time}・${draft.passengers}名` : '日時を選択してください'}</p>
+            <p className="text-xl font-bold tabular-nums">{yen(quote.total)}</p>
+          </div>
+          <Button size="lg" disabled={!valid} onClick={() => nav('/book/confirm')} className="min-w-40">確認へ進む</Button>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 97%;
+    --foreground: 160 18% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 18% 12%;
+    --primary: 158 48% 22%;
+    --primary-foreground: 42 40% 97%;
+    --primary-soft: 150 28% 93%;
+    --secondary: 40 22% 92%;
+    --secondary-foreground: 160 18% 16%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 160 8% 38%;
+    --accent: 32 70% 52%;
+    --accent-foreground: 30 60% 12%;
+    --destructive: 6 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 90%;
+    --warning-foreground: 30 80% 24%;
+    --border: 40 14% 86%;
+    --input: 40 14% 80%;
+    --ring: 158 48% 30%;
+    --radius: 0.625rem;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'palt';
+  }
+  button, [role='button'] { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+}
+
+/* ドライバー向け: 文字とボタンを大きく */
+.driver-ui { font-size: 18px; }
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+
+.driver-ui .text-xs { font-size: 0.95rem; line-height: 1.35rem; }
+.driver-ui .text-sm { font-size: 1.05rem; line-height: 1.5rem; }
+.driver-ui .text-base { font-size: 1.15rem; line-height: 1.7rem; }
+.driver-ui input, .driver-ui select, .driver-ui textarea { font-size: 1.1rem; min-height: 3.25rem; }
+.driver-ui textarea { min-height: 6rem; }
