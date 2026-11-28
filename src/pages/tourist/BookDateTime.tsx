@@ -4,12 +4,12 @@ import { ArrowLeft, Minus, Plus, Users } from 'lucide-react'
 import { useDb } from '@/services/db'
 import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
-import { Field, Textarea } from '@/components/ui/form'
+import { Field, Select, Textarea } from '@/components/ui/form'
 import { LegTime } from '@/components/tourist/LegTime'
-import { timeToMin } from '@/lib/format'
+import { returnTimeOk } from '@/lib/legs'
 import { Stepper } from '@/components/common/misc'
 import { calcFare, listSlots, type Slot } from '@/lib/domain'
-import { addDays, toISODate, parseISODate, yen } from '@/lib/format'
+import { addDays, formatDate, toISODate, parseISODate, yen } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useDraft } from './draft'
 import { BOOK_STEPS } from './BookRoute'
@@ -41,7 +41,10 @@ export default function BookDateTime() {
   const dayFull = !dayClosed && slots.length > 0 && bookable.length === 0
   const selected = slots.find((s) => s.time === draft.time)
   const slotOk = selected && (selected.status === 'available' || selected.status === 'few')
-  const returnOk = !draft.returnEnabled || (!!draft.returnTime && !!draft.time && timeToMin(draft.returnTime) - timeToMin(draft.time) >= 60)
+  const returnDate = draft.returnDate && draft.returnDate >= draft.date ? draft.returnDate : draft.date
+  const returnOk = !draft.returnEnabled || returnTimeOk({ date: draft.date, time: draft.time, returnDate, returnTime: draft.returnTime })
+  const sameDay = returnDate === draft.date
+  const returnDays = Array.from({ length: 4 }, (_, i) => toISODate(addDays(parseISODate(draft.date), i)))
   const valid = slotOk && returnOk
   const total = quote.total * (draft.returnEnabled ? 2 : 1)
 
@@ -65,7 +68,7 @@ export default function BookDateTime() {
               <button
                 role="option"
                 aria-selected={active}
-                onClick={() => patch({ date: d, time: undefined })}
+                onClick={() => patch({ date: d, time: undefined, returnTime: undefined, returnDate: draft.returnDate && draft.returnDate < d ? undefined : draft.returnDate })}
                 className={cn(
                   'flex h-[72px] w-14 flex-col items-center justify-center rounded-xl border text-sm',
                   active ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:bg-muted',
@@ -127,10 +130,15 @@ export default function BookDateTime() {
       <label className="mt-6 flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked, returnTime: undefined })} className="h-5 w-5 accent-[hsl(174_82%_30%)]" />帰りの送迎も予約する（往復）</label>
       {draft.returnEnabled && (
         <div className="mt-3 rounded-md border bg-muted/50 p-3">
-          <Field label={`帰り：${to.name} → ${from.name} の乗車時刻`} hint="行きの出発から1時間以上あけて選んでください。">
-            <LegTime id="return-time" placeId={to.id} date={draft.date} passengers={draft.passengers} value={draft.returnTime} onChange={(t) => patch({ returnTime: t })} />
+          <Field label="帰りの日">
+            <Select id="return-date" value={returnDate} onChange={(e) => patch({ returnDate: e.target.value, returnTime: undefined })}>
+              {returnDays.map((d, i) => <option key={d} value={d}>{formatDate(d)}{i === 0 ? '（日帰り・同じ日）' : `（${i}泊後）`}</option>)}
+            </Select>
           </Field>
-          {draft.returnTime && draft.time && !returnOk && <p className="mt-2 text-xs font-bold text-destructive">帰りの時刻は、行きの出発より1時間以上後にしてください。</p>}
+          <Field className="mt-3" label={`帰り：${to.name} → ${from.name} の乗車時刻`} hint={sameDay ? '同じ日の帰りは、行きの出発から1時間以上あけて選んでください。' : '宿泊の場合は、翌日以降の朝などの時刻を選べます。'}>
+            <LegTime id="return-time" placeId={to.id} date={returnDate} passengers={draft.passengers} value={draft.returnTime} onChange={(t) => patch({ returnTime: t })} />
+          </Field>
+          {draft.returnTime && draft.time && !returnOk && <p className="mt-2 text-xs font-bold text-destructive">同じ日の帰りは、行きの出発より1時間以上後にしてください。</p>}
         </div>
       )}
 

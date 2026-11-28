@@ -56,11 +56,18 @@ export function stayLegs(s: StayPlan): Leg[] {
   return out
 }
 
-export function onewayLegs(o: { pickupId?: string; destinationId?: string; date: string; time?: string; returnEnabled: boolean; returnTime?: string }): Leg[] {
+export function onewayLegs(o: { pickupId?: string; destinationId?: string; date: string; time?: string; returnEnabled: boolean; returnDate?: string; returnTime?: string }): Leg[] {
   if (!o.pickupId || !o.destinationId) return []
   const legs: Leg[] = [{ key: 'outbound', label: o.returnEnabled ? '行き' : '', pickupId: o.pickupId, destinationId: o.destinationId, date: o.date, time: o.time }]
-  if (o.returnEnabled) legs.push({ key: 'return', label: '帰り', pickupId: o.destinationId, destinationId: o.pickupId, date: o.date, time: o.returnTime })
+  if (o.returnEnabled) legs.push({ key: 'return', label: '帰り', pickupId: o.destinationId, destinationId: o.pickupId, date: o.returnDate && o.returnDate >= o.date ? o.returnDate : o.date, time: o.returnTime })
   return legs
+}
+
+/** 帰りの送迎が妥当か。同日なら行きの1時間以上後、翌日以降(宿泊など)なら時刻の制約なし */
+export function returnTimeOk(o: { date: string; time?: string; returnDate?: string; returnTime?: string }): boolean {
+  if (!o.returnTime || !o.time) return false
+  const rd = o.returnDate && o.returnDate >= o.date ? o.returnDate : o.date
+  return rd > o.date || timeToMin(o.returnTime) - timeToMin(o.time) >= 60
 }
 
 export const legsComplete = (legs: Leg[]) => legs.length > 0 && legs.every((l) => !!l.time)
