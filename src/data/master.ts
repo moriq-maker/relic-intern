@@ -162,3 +162,6 @@ export const drivers: Driver[] = [
   { ...base, id: 'd-9', name: '', age: 0, phone: '', status: 'draft', online: false, vehicleName: '', plate: '', capacity: 4, qualifications: [], weekdays: [], rating: 0, tripCount: 0, registeredAt: '' },
   { ...base, id: 'd-10', name: '松本 哲', age: 66, phone: '090-1000-0010', status: 'rejected', online: false, vehicleName: 'マツダ デミオ', plate: '千葉 500 け 77-88', capacity: 4, qualifications: ['普通自動車免許'], weekdays: [1], rating: 0, tripCount: 0, registeredAt: '2026-10-15', reviewNote: '運転者講習の修了証が未提出のため。修了後に再申請をお願いします。' },
 ]
+
+/** トップのメインビジュアル (ユーザー提供の写真)。USE_PHOTOS とは独立して常に表示する */
+export const HERO_PHOTO = '/photos/hero.jpg'
