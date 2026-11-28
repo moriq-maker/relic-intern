@@ -4,7 +4,9 @@ import { ArrowLeft, Minus, Plus, Users } from 'lucide-react'
 import { useDb } from '@/services/db'
 import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
-import { Textarea } from '@/components/ui/form'
+import { Field, Textarea } from '@/components/ui/form'
+import { LegTime } from '@/components/tourist/LegTime'
+import { timeToMin } from '@/lib/format'
 import { Stepper } from '@/components/common/misc'
 import { calcFare, listSlots, type Slot } from '@/lib/domain'
 import { addDays, toISODate, parseISODate, yen } from '@/lib/format'
@@ -38,10 +40,13 @@ export default function BookDateTime() {
   const dayClosed = slots.length > 0 && slots.every((s) => s.status === 'closed')
   const dayFull = !dayClosed && slots.length > 0 && bookable.length === 0
   const selected = slots.find((s) => s.time === draft.time)
-  const valid = selected && (selected.status === 'available' || selected.status === 'few')
+  const slotOk = selected && (selected.status === 'available' || selected.status === 'few')
+  const returnOk = !draft.returnEnabled || (!!draft.returnTime && !!draft.time && timeToMin(draft.returnTime) - timeToMin(draft.time) >= 60)
+  const valid = slotOk && returnOk
+  const total = quote.total * (draft.returnEnabled ? 2 : 1)
 
   return (
-    <div className="px-4 pb-32 pt-5 sm:px-8">
+    <div className="px-4 pb-32 pt-5">
       <Stepper steps={BOOK_STEPS} current={1} />
       <button onClick={() => nav('/book/route')} className="mt-5 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" />行き先を変更する
@@ -119,16 +124,26 @@ export default function BookDateTime() {
         })}
       </div>
 
+      <label className="mt-6 flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked, returnTime: undefined })} className="h-5 w-5 accent-[hsl(174_82%_30%)]" />帰りの送迎も予約する（往復）</label>
+      {draft.returnEnabled && (
+        <div className="mt-3 rounded-md border bg-muted/50 p-3">
+          <Field label={`帰り：${to.name} → ${from.name} の乗車時刻`} hint="行きの出発から1時間以上あけて選んでください。">
+            <LegTime id="return-time" placeId={to.id} date={draft.date} passengers={draft.passengers} value={draft.returnTime} onChange={(t) => patch({ returnTime: t })} />
+          </Field>
+          {draft.returnTime && draft.time && !returnOk && <p className="mt-2 text-xs font-bold text-destructive">帰りの時刻は、行きの出発より1時間以上後にしてください。</p>}
+        </div>
+      )}
+
       <h2 className="mb-2 mt-6 font-bold">ドライバーへの連絡事項<span className="ml-1.5 text-xs font-normal text-muted-foreground">任意</span></h2>
       <Textarea value={draft.note} onChange={(e) => patch({ note: e.target.value })} placeholder="例：大きな荷物があります／ベビーカーを使用します" maxLength={200} />
 
       <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t bg-card">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3">
           <div>
             <p className="text-xs text-muted-foreground">{valid ? `${draft.date.slice(5).replace('-', '/')} ${draft.time}・${draft.passengers}名` : '日時を選択してください'}</p>
-            <p className="text-xl font-bold tabular-nums">{yen(quote.total)}</p>
+            <p className="text-xl font-bold tabular-nums">{yen(total)}<span className="ml-1.5 text-xs font-normal text-muted-foreground">{draft.returnEnabled ? '往復' : '片道'}</span></p>
           </div>
-          <Button size="lg" disabled={!valid} onClick={() => nav('/book/confirm')} className="min-w-40">確認へ進む</Button>
+          <Button variant="accent" size="lg" disabled={!valid} onClick={() => nav('/book/confirm')} className="min-w-40 font-bold">確認へ進む</Button>
         </div>
       </div>
     </div>

@@ -45,3 +45,18 @@
 .driver-ui .text-base { font-size: 1.15rem; line-height: 1.7rem; }
 .driver-ui input, .driver-ui select, .driver-ui textarea { font-size: 1.1rem; min-height: 3.25rem; }
 .driver-ui textarea { min-height: 6rem; }
+
+/* 観光客向け: ティール + オレンジCTA (document.documentElement に付与) */
+.theme-tourist {
+  --background: 0 0% 100%;
+  --primary: 174 82% 30%;
+  --primary-soft: 172 45% 94%;
+  --accent: 27 96% 44%;
+  --accent-foreground: 0 0% 100%;
+  --muted: 200 18% 96%;
+  --secondary: 200 18% 94%;
+  --border: 200 14% 88%;
+  --input: 200 12% 78%;
+  --ring: 174 82% 30%;
+  --radius: 0.5rem;
+}

@@ -5,6 +5,7 @@ import OperatorLayout from '@/layouts/OperatorLayout'
 import DriverLayout from '@/layouts/DriverLayout'
 import Home from '@/pages/tourist/Home'
 import BookRoute from '@/pages/tourist/BookRoute'
+import BookStay from '@/pages/tourist/BookStay'
 import BookDateTime from '@/pages/tourist/BookDateTime'
 import BookConfirm from '@/pages/tourist/BookConfirm'
 import BookComplete from '@/pages/tourist/BookComplete'
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="spots/:id" element={<SpotDetail />} />
           <Route path="book" element={<Navigate to="/book/route" replace />} />
           <Route path="book/route" element={<BookRoute />} />
+          <Route path="book/stay" element={<BookStay />} />
           <Route path="book/datetime" element={<BookDateTime />} />
           <Route path="book/confirm" element={<BookConfirm />} />
           <Route path="book/complete/:id" element={<BookComplete />} />

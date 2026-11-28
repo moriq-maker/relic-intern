@@ -61,6 +61,15 @@ export default function ReservationDetail() {
         <BookingBadge booking={b} />
       </div>
 
+      {b.groupId && (() => {
+        const sib = db.bookings.filter((x) => x.groupId === b.groupId && x.id !== b.id).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time))
+        return sib.length ? (
+          <div className="mb-4 rounded-md border bg-muted/50 p-3 text-sm">
+            <p className="mb-1 font-bold">同時に予約した、ほかの送迎{b.legLabel && <span className="ml-2 text-xs font-normal text-primary">（この送迎：{b.legLabel}）</span>}</p>
+            <ul className="space-y-1">{sib.map((x) => <li key={x.id}><Link to={`/reservations/${x.id}`} className="text-primary underline">{formatDate(x.date)} {x.time}　{x.legLabel ?? ''}</Link></li>)}</ul>
+          </div>
+        ) : null
+      })()}
       {b.status === 'requested' && <Alert tone="info" title="運行事業者の承認待ちです" className="mb-4">{op.name}が内容を確認しています。承認されるとドライバーの手配が始まります。</Alert>}
       {b.status === 'approved' && !b.driverId && <Alert tone="info" title="ドライバーを手配しています" className="mb-4">予約は確定しています。ドライバーが決まり次第、こちらでお知らせします。</Alert>}
       {b.status === 'rejected' && <Alert tone="error" title="予約が承認されませんでした" className="mb-4">{b.cancelReason ?? '運行体制の都合により、ご希望の時間は対応できませんでした。'} お支払い済みの場合は全額返金されます。別の日時で再度お申し込みください。</Alert>}

@@ -123,6 +123,10 @@ export interface Booking {
   cancelFee?: number
   cancelReason?: string
   createdAt: string
+  /** 往復・宿泊プランなど、まとめて予約した送迎の共通ID */
+  groupId?: string
+  /** セット内での役割 (例: 「宿へ（到着）」) */
+  legLabel?: string
 }
 
 export type JobStatus = 'open' | 'filled' | 'closed'

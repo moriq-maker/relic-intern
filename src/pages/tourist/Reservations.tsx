@@ -15,13 +15,13 @@ function Row({ b }: { b: Booking }) {
   const to = places.find((p) => p.id === b.destinationId)!
   return (
     <li>
-      <Link to={`/reservations/${b.id}`} className="flex items-center gap-3 rounded-xl border bg-card p-4 hover:border-primary">
+      <Link to={`/reservations/${b.id}`} className="flex items-center gap-3 rounded-md border bg-card p-4 hover:border-primary">
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
             <BookingBadge booking={b} />
             <span className="text-xs text-muted-foreground">{b.code}</span>
           </div>
-          <p className="font-bold">{formatDate(b.date)} {b.time}</p>
+          <p className="font-bold">{formatDate(b.date)} {b.time}{b.legLabel && <span className="ml-2 text-xs font-normal text-primary">{b.legLabel}</span>}</p>
           <p className="truncate text-sm text-muted-foreground">{from.name} → {to.name}</p>
         </div>
         <div className="text-right">
