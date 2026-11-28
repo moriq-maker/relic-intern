@@ -46,9 +46,9 @@ export default function Home() {
           <SceneImage kind="lighthouse" photoUrl={HERO_PHOTO} alt="丘の上に立つ灯台といすみの田園風景" className="object-[75%_30%] lg:object-center" />
           <div className="absolute left-0 top-4 w-[62%] max-w-[300px] lg:top-10 lg:w-auto lg:max-w-none lg:pl-[430px]">
             <div className="bg-red-600 py-2 pl-4 pr-8 text-white shadow-sm [clip-path:polygon(0_0,100%_0,88%_100%,0_100%)] lg:py-3 lg:pl-6 lg:pr-14">
-              <p className="text-[11px] font-bold lg:text-sm">送迎で行く</p>
-              <p className="text-2xl font-bold leading-tight lg:text-4xl">冬の絶景 特集</p>
-              <p className="text-[11px] lg:text-sm">灯台・海・里山をめぐる</p>
+              <p className="text-[11px] font-bold lg:text-sm">駅から、行きたい場所まで</p>
+              <p className="whitespace-nowrap text-xl font-bold leading-tight sm:text-2xl lg:text-4xl">いすみの旅を送迎で</p>
+              <p className="text-[11px] lg:text-sm">観光・宿・グルメへ、いつでも予約OK</p>
             </div>
           </div>
         </div>
