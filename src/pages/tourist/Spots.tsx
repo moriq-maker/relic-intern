@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Clock, MapPin } from 'lucide-react'
 import { useDb } from '@/services/db'
+import { SpotCard } from '@/components/tourist/SpotCard'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { SceneImage } from '@/components/common/SceneImage'
@@ -14,30 +14,33 @@ import { useDraft } from './draft'
 
 export function SpotList() {
   const { places, areas } = useDb()
-  const [cat, setCat] = useState<'all' | PlaceCategory>('all')
-  const list = places.filter((p) => p.category !== 'station' && (cat === 'all' || p.category === cat))
+  const [params, setParams] = useSearchParams()
+  const type = (params.get('type') ?? 'all') as 'all' | PlaceCategory
+  const q = params.get('q') ?? ''
+  const tabs: ['all' | PlaceCategory, string][] = [['all', 'すべて'], ['sightseeing', '観光スポット'], ['lodging', '宿'], ['restaurant', '飲食']]
+  const list = places.filter((p) => p.category !== 'station' && (type === 'all' || p.category === type) && (!q || [p.name, p.description, ...p.tags].join(' ').includes(q)))
+  const set = (k: string, v: string) => { const n = new URLSearchParams(params); v ? n.set(k, v) : n.delete(k); setParams(n, { replace: true }) }
   return (
-    <div className="px-4 pt-6 sm:px-8">
-      <h1 className="text-xl font-bold">スポットを探す</h1>
-      <p className="mb-4 text-sm text-muted-foreground">観光地・飲食店・宿泊施設（サンプル）</p>
-      <div className="mb-4 flex gap-1.5 overflow-x-auto">
-        {(['all', 'sightseeing', 'restaurant', 'lodging'] as const).map((c) => (
-          <button key={c} onClick={() => setCat(c)} className={cn('shrink-0 rounded-full border px-4 py-2 text-sm', cat === c ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:bg-muted')}>
-            {c === 'all' ? 'すべて' : CATEGORY_LABEL[c]}
-          </button>
+    <div className="px-4 pt-5">
+      <h1 className="text-xl font-bold lg:text-2xl">宿・観光スポットを探す</h1>
+      <p className="mb-4 text-sm text-muted-foreground">いすみ市のスポットと宿（サンプルデータ）。気になる場所から送迎を予約できます。</p>
+      <input value={q} onChange={(e) => set('q', e.target.value)} placeholder="名前・キーワードで絞り込み" aria-label="キーワード" className="mb-3 h-11 w-full rounded-md border border-input px-3 text-sm lg:max-w-md" />
+      <div role="tablist" className="mb-4 flex border-b">
+        {tabs.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={type === k} onClick={() => set('type', k === 'all' ? '' : k)}
+            className={cn('-mb-px border-b-[3px] px-4 py-2.5 text-sm font-bold', type === k ? 'border-accent text-foreground' : 'border-transparent text-muted-foreground')}>{label}</button>
         ))}
       </div>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3">
+      <p className="mb-3 text-xs text-muted-foreground">{list.length}件</p>
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         {list.map((p) => (
           <li key={p.id}>
-            <Link to={`/spots/${p.id}`} className="group block">
-              <div className="aspect-[4/3] overflow-hidden rounded-xl"><SceneImage kind={p.scene} photoUrl={p.photoUrl} alt={p.name} className="transition-transform duration-300 group-hover:scale-105" /></div>
-              <p className="mt-2 text-xs text-muted-foreground">{CATEGORY_LABEL[p.category]}・{areas.find((a) => a.id === p.areaId)?.name}</p>
-              <p className="font-bold leading-snug">{p.name}</p>
-            </Link>
+            <SpotCard place={p} className="h-full" />
+            <span className="sr-only">{areas.find((a) => a.id === p.areaId)?.name}</span>
           </li>
         ))}
       </ul>
+      {list.length === 0 && <p className="py-12 text-center text-sm text-muted-foreground">該当するスポットがありません。</p>}
     </div>
   )
 }
@@ -45,7 +48,7 @@ export function SpotList() {
 export function SpotDetail() {
   const { id } = useParams()
   const { places, areas } = useDb()
-  const { patch } = useDraft()
+  const { patch, patchStay } = useDraft()
   const nav = useNavigate()
   const p = places.find((x) => x.id === id)
   if (!p) return <div className="p-8 text-center text-muted-foreground">スポットが見つかりません。</div>
@@ -54,7 +57,7 @@ export function SpotDetail() {
   const q = calcFare(origin, p, 2)
   return (
     <div className="pb-28 md:pb-10">
-      <div className="relative md:mt-4 md:overflow-hidden md:rounded-2xl">
+      <div className="relative md:mt-4 md:overflow-hidden md:rounded-md">
         <div className="aspect-[16/10] sm:aspect-[16/7]"><SceneImage kind={p.scene} photoUrl={p.photoUrl} alt={p.name} /></div>
         <button onClick={() => nav(-1)} aria-label="戻る" className="absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90"><ArrowLeft className="h-5 w-5" /></button>
       </div>
@@ -71,7 +74,10 @@ export function SpotDetail() {
       </div>
       <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t bg-card md:static md:mt-6 md:border-0 md:bg-transparent">
         <div className="mx-auto max-w-5xl px-4 py-3 sm:px-8 md:py-0">
-          <Button size="lg" className="w-full md:w-auto md:px-10" onClick={() => { patch({ destinationId: p.id, pickupId: p.category === 'station' ? p.id : 'p-ohara-st', time: undefined }); nav('/book/route') }}>ここへ行く送迎を予約する</Button>
+          <div className="flex flex-col gap-2 md:flex-row">
+            <Button variant="accent" size="lg" className="w-full font-bold md:w-auto md:px-10" onClick={() => { patch({ mode: 'oneway', destinationId: p.id, pickupId: p.category === 'station' ? p.id : 'p-ohara-st', time: undefined }); nav('/book/datetime') }}>{p.category === 'lodging' ? 'この宿までの送迎を予約' : 'ここへ行く送迎を予約'}</Button>
+            {p.category === 'lodging' && <Button variant="outline" size="lg" className="w-full border-primary font-bold text-primary md:w-auto md:px-10" onClick={() => { patchStay({ lodgingId: p.id, outings: [], arrivalTime: undefined, departTime: undefined }); patch({ mode: 'stay' }); nav('/book/stay') }}>この宿の宿泊プランで予約</Button>}
+          </div>
         </div>
       </div>
     </div>

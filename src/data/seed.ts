@@ -7,7 +7,7 @@ import { addDays, addMinutes, minToTime, timeToMin, toISODate, weekdayOf } from 
 import { calcFare, driverReward, onDutyDrivers } from '@/lib/domain'
 import { areas, drivers, operators, places, tourists } from './master'
 
-export const DB_VERSION = 4
+export const DB_VERSION = 5
 
 function rng(seed: number) {
   return () => {

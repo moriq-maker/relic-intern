@@ -5,12 +5,14 @@ import OperatorLayout from '@/layouts/OperatorLayout'
 import DriverLayout from '@/layouts/DriverLayout'
 import Home from '@/pages/tourist/Home'
 import BookRoute from '@/pages/tourist/BookRoute'
+import BookStay from '@/pages/tourist/BookStay'
 import BookDateTime from '@/pages/tourist/BookDateTime'
 import BookConfirm from '@/pages/tourist/BookConfirm'
 import BookComplete from '@/pages/tourist/BookComplete'
 import Reservations from '@/pages/tourist/Reservations'
 import ReservationDetail from '@/pages/tourist/ReservationDetail'
 import { SpotDetail, SpotList } from '@/pages/tourist/Spots'
+import Credits from '@/pages/tourist/Credits'
 import MyPage from '@/pages/tourist/MyPage'
 import Dashboard from '@/pages/operator/Dashboard'
 import Bookings from '@/pages/operator/Bookings'
@@ -40,12 +42,14 @@ export default function App() {
           <Route path="spots/:id" element={<SpotDetail />} />
           <Route path="book" element={<Navigate to="/book/route" replace />} />
           <Route path="book/route" element={<BookRoute />} />
+          <Route path="book/stay" element={<BookStay />} />
           <Route path="book/datetime" element={<BookDateTime />} />
           <Route path="book/confirm" element={<BookConfirm />} />
           <Route path="book/complete/:id" element={<BookComplete />} />
           <Route path="reservations" element={<Reservations />} />
           <Route path="reservations/:id" element={<ReservationDetail />} />
           <Route path="mypage" element={<MyPage />} />
+          <Route path="credits" element={<Credits />} />
         </Route>
 
         <Route path="operator" element={<OperatorLayout />}>

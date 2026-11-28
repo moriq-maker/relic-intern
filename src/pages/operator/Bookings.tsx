@@ -82,7 +82,7 @@ export default function Bookings() {
                   <TD className="whitespace-nowrap font-medium tabular-nums">{formatDate(b.date)} {b.time}</TD>
                   <TD className="whitespace-nowrap text-xs text-muted-foreground"><Link to={`/operator/bookings/${b.id}`} className="underline-offset-2 hover:underline">{b.code}</Link></TD>
                   <TD className="whitespace-nowrap">{tourist(b.touristId)?.name}</TD>
-                  <TD className="min-w-48">{routeText(place, b)}</TD>
+                  <TD className="min-w-48">{routeText(place, b)}{b.legLabel && <p className="text-[11px] text-primary">{b.legLabel}{b.groupId ? '（セット予約）' : ''}</p>}</TD>
                   <TD>{b.passengers}</TD>
                   <TD className="whitespace-nowrap tabular-nums">{yen(b.fare)}<p className="text-[11px] text-muted-foreground">{PAYMENT_LABEL[b.paymentMethod]}</p></TD>
                   <TD className="whitespace-nowrap">{driver(b.driverId)?.name ?? (b.status === 'approved' ? <Badge tone="amber">未割当</Badge> : '—')}</TD>

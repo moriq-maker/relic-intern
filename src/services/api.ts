@@ -25,6 +25,7 @@ export interface CreateBookingInput {
   fare: number
   note?: string
   paymentMethod: PaymentMethod
+  legLabel?: string
 }
 
 export const api = {
@@ -37,37 +38,40 @@ export const api = {
   },
 
   // ---- 観光客 ----
-  async createBooking(input: CreateBookingInput): Promise<Booking> {
+  /** 送迎を1本以上まとめて予約する (往復・宿泊プランは複数本)。全件成功か全件失敗。 */
+  async createBookings(inputs: CreateBookingInput[]): Promise<Booking[]> {
     await wait(900)
     const s = getState()
-    if (s.simulatePaymentError && input.paymentMethod !== 'onsite') {
+    if (s.simulatePaymentError && inputs.some((i) => i.paymentMethod !== 'onsite')) {
       throw new ApiError('お支払いを完了できませんでした。カード情報をご確認いただくか、別のお支払い方法をお試しください。', 'payment_failed')
     }
-    const area = s.areas.find((a) => a.id === input.areaId)
-    const operator = s.operators.find((o) => o.id === area?.operatorId)
-    if (!area || !operator) throw new ApiError('エリア情報を取得できませんでした。', 'not_found')
-    // 競合チェック (二重予約防止)
-    const dup = s.bookings.filter(
-      (b) => b.operatorId === operator.id && b.date === input.date && b.time === input.time && (b.status === 'requested' || b.status === 'approved'),
-    ).length
-    const duty = s.drivers.filter((d) => d.operatorId === operator.id && d.status === 'approved').length
-    if (dup >= duty) throw new ApiError('申し訳ありません。直前に別のお客様の予約が入り、この時間は満席になりました。', 'slot_full')
-
-    const auto = operator.autoApprove
-    const booking: Booking = {
-      id: uid('bk'),
-      code: `IS-${Math.floor(100000 + Math.random() * 899999)}`,
-      touristId: s.session.touristId,
-      operatorId: operator.id,
-      ...input,
-      status: auto ? 'approved' : 'requested',
-      driverId: null,
-      tripStatus: null,
-      paymentStatus: input.paymentMethod === 'onsite' ? 'unpaid' : 'paid',
-      createdAt: new Date().toISOString(),
+    const groupId = inputs.length > 1 ? uid('grp') : undefined
+    const created: Booking[] = []
+    for (const input of inputs) {
+      const area = s.areas.find((a) => a.id === input.areaId)
+      const operator = s.operators.find((o) => o.id === area?.operatorId)
+      if (!area || !operator) throw new ApiError('エリア情報を取得できませんでした。', 'not_found')
+      const dup = s.bookings.filter(
+        (b) => b.operatorId === operator.id && b.date === input.date && b.time === input.time && (b.status === 'requested' || b.status === 'approved'),
+      ).length + created.filter((c) => c.operatorId === operator.id && c.date === input.date && c.time === input.time).length
+      const duty = s.drivers.filter((d) => d.operatorId === operator.id && d.status === 'approved').length
+      if (dup >= duty) throw new ApiError(`申し訳ありません。${input.date.slice(5).replace('-', '/')} ${input.time} は直前に満席になりました。`, 'slot_full')
+      created.push({
+        id: uid('bk'),
+        code: `IS-${Math.floor(100000 + Math.random() * 899999)}`,
+        touristId: s.session.touristId,
+        operatorId: operator.id,
+        ...input,
+        status: operator.autoApprove ? 'approved' : 'requested',
+        driverId: null,
+        tripStatus: null,
+        paymentStatus: input.paymentMethod === 'onsite' ? 'unpaid' : 'paid',
+        createdAt: new Date().toISOString(),
+        groupId,
+      })
     }
-    setState((st) => ({ ...st, bookings: [booking, ...st.bookings] }))
-    return booking
+    setState((st) => ({ ...st, bookings: [...created, ...st.bookings] }))
+    return created
   },
 
   async cancelBooking(id: string, reason: string) {

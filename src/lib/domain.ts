@@ -25,9 +25,9 @@ export const BOOKING_LABEL: Record<BookingStatus, string> = {
 
 export const CATEGORY_LABEL = {
   station: '駅',
-  sightseeing: '観光',
+  sightseeing: '観光スポット',
   restaurant: '飲食',
-  lodging: '宿泊',
+  lodging: '宿',
 } as const
 
 export const PAYMENT_LABEL = { card: 'クレジットカード', paypay: 'QR決済', onsite: '乗車時に現金' } as const
