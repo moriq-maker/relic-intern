@@ -132,3 +132,9 @@ UI は `hooks/data.ts`（読み取り）と `services/api.ts`（書き込み）�
 現在はイラスト表示です。写真に切り替えるには `src/data/master.ts` の `USE_PHOTOS` を `true` にします。
 
 `public/photos/` の写真は Wikimedia Commons（CC BY / CC BY-SA / パブリックドメイン）から取得した、いすみ市周辺および一般的なイメージ写真です。施設そのものの写真とは限りません（宿・飲食店はサンプル施設のため、雰囲気の近い写真を割り当てています）。出典とライセンスは `src/data/photoCredits.json` と、アプリ内の `/credits` に記載しています。実運用では各施設から提供された写真に差し替えてください（`public/photos/<場所ID>.jpg` を置き換えるだけで反映されます）。
+
+## Vercel へのデプロイ
+`vercel.json` を同梱しています（Vite・`dist` 出力・SPA 用の全パス `index.html` 書き換え）。
+1. https://vercel.com/new で GitHub の `moriq-maker/relic-intern` を Import
+2. Framework は Vite が自動検出されます。環境変数は不要です
+3. Deploy を押すと、以降は push のたびに自動でデプロイされます（ブランチごとにプレビューURLが発行されます）
