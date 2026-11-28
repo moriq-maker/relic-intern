@@ -12,7 +12,7 @@ const css = files.filter((f) => f.endsWith('.css')).map((f) => readFileSync(dir 
 const js = files.filter((f) => f.endsWith('.js')).map((f) => readFileSync(dir + f, 'utf8')).join('\n').replace(/<\/script/gi, '<\\/script')
 const html = `<title>地方シャトル</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>body{font-size:16px}\n${css}</style>
 <div id="root"></div>
 <script type="module">${js}</script>

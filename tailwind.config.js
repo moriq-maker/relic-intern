@@ -6,7 +6,7 @@ export default {
     container: { center: true, padding: '1rem' },
     extend: {
       fontFamily: {
-        sans: ['"Noto Sans JP"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', 'Meiryo', 'system-ui', 'sans-serif'],
+        sans: ['"Zen Maru Gothic"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', 'Meiryo', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
