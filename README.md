@@ -129,4 +129,6 @@ UI は `hooks/data.ts`（読み取り）と `services/api.ts`（書き込み）�
 - データはブラウザの localStorage に保存されます（デモ設定からリセット可能）。
 
 ## 写真について
+現在はイラスト表示です。写真に切り替えるには `src/data/master.ts` の `USE_PHOTOS` を `true` にします。
+
 `public/photos/` の写真は Wikimedia Commons（CC BY / CC BY-SA / パブリックドメイン）から取得した、いすみ市周辺および一般的なイメージ写真です。施設そのものの写真とは限りません（宿・飲食店はサンプル施設のため、雰囲気の近い写真を割り当てています）。出典とライセンスは `src/data/photoCredits.json` と、アプリ内の `/credits` に記載しています。実運用では各施設から提供された写真に差し替えてください（`public/photos/<場所ID>.jpg` を置き換えるだけで反映されます）。

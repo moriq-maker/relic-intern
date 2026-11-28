@@ -6,7 +6,9 @@ import type { Area, Driver, Operator, Place, Tourist } from '@/types'
 import credits from './photoCredits.json'
 
 /** 写真があるIDだけ /public/photos/<id>.jpg を返す。出典は photoCredits.json */
-export const photoOf = (id: string): string | undefined => ((credits as Record<string, unknown>)[id] ? `/photos/${id}.jpg` : undefined)
+/** 写真表示の切替。false の間はイラスト(SceneImage)を表示する。写真ファイルは public/photos に残してある */
+export const USE_PHOTOS = false
+export const photoOf = (id: string): string | undefined => (USE_PHOTOS && (credits as Record<string, unknown>)[id] ? `/photos/${id}.jpg` : undefined)
 
 export const operators: Operator[] = [
   {

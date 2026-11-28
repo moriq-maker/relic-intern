@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Bell, CreditCard, HelpCircle, ChevronRight, Info } from 'lucide-react'
 import { useDb } from '@/services/db'
 import { useCurrentTourist } from '@/hooks/data'
+import { USE_PHOTOS } from '@/data/master'
 import { Stat } from '@/components/common/misc'
 import { yen } from '@/lib/format'
 
@@ -44,7 +45,7 @@ export default function MyPage() {
       </ul>
       <div className="mt-6 flex gap-3 rounded-lg bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
-        <p>これはデモ画面です。掲載写真の出典は<Link to="/credits" className="underline">こちら</Link>。画面上部の「観光客／運行事業者／ドライバー」で、それぞれの立場の画面に切り替えられます。</p>
+        <p>これはデモ画面です。{USE_PHOTOS && <>掲載写真の出典は<Link to="/credits" className="underline">こちら</Link>。</>}画面上部の「観光客／運行事業者／ドライバー」で、それぞれの立場の画面に切り替えられます。</p>
       </div>
     </div>
   )
