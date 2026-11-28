@@ -36,7 +36,7 @@ export default function BookRoute() {
     <div className="px-4 pb-32 pt-5">
       <Stepper steps={BOOK_STEPS} current={0} />
       <h1 className="mb-1 mt-6 text-xl font-bold">どこからどこへ行きますか？</h1>
-      <p className="mb-4 text-sm text-muted-foreground">観光スポット・宿・飲食店・駅から選べます。宿泊中の外出は「宿泊プラン」が便利です。</p>
+      <p className="mb-4 text-sm text-muted-foreground">観光スポット・宿・飲食店・駅から選べます。宿泊の場合は、トップの「宿泊」から予約できます。</p>
 
       <div className="grid gap-5 lg:grid-cols-[400px_1fr]">
         <div>

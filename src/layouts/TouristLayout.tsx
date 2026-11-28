@@ -20,15 +20,15 @@ const GLOBAL_NAV = [
   { to: '/', label: 'トップ', end: true },
   { to: '/spots?type=sightseeing', label: '観光スポット' },
   { to: '/spots?type=lodging', label: '宿' },
-  { to: '/book/route', label: '片道・往復で予約' },
-  { to: '/book/stay', label: '宿泊プランで予約' },
+  { to: '/book/route', label: '日帰りで予約' },
+  { to: '/book/stay', label: '宿泊で予約' },
   { to: '/reservations', label: '予約状況' },
 ]
 
 const MENU = [
   { to: '/', label: 'トップ' },
-  { to: '/book/route', label: '片道・往復で予約する' },
-  { to: '/book/stay', label: '宿泊プランで予約する' },
+  { to: '/book/route', label: '日帰りで予約する' },
+  { to: '/book/stay', label: '宿泊で予約する' },
   { to: '/spots', label: '宿・観光スポットを探す' },
   { to: '/reservations', label: '予約状況・履歴' },
   { to: '/mypage', label: 'マイページ' },
@@ -94,7 +94,7 @@ export default function TouristLayout() {
         <div className="mx-auto grid max-w-[1200px] grid-cols-4 gap-8 px-4 py-10 text-sm">
           <div><Logo /><p className="mt-3 leading-relaxed text-muted-foreground">地方を訪れる観光客のための送迎予約サービス。送迎は各エリアの自治体・NPO・運行事業者が運営します。</p></div>
           {[
-            ['予約する', ['片道・往復で予約', '宿泊プランで予約', '予約状況・履歴']],
+            ['予約する', ['日帰りで予約', '宿泊で予約', '予約状況・履歴']],
             ['探す', ['観光スポット', '宿', '飲食店・駅', '対応エリア']],
             ['ご案内', ['ご利用の流れ', 'キャンセルについて', '運行事業者の方へ', 'ドライバー募集']],
           ].map(([t, items]) => (

@@ -10,6 +10,8 @@ export interface Draft {
   date: string
   time?: string
   returnEnabled: boolean
+  /** 帰りの日付。未指定は行きと同じ日(日帰り)。宿泊なら翌日以降も選べる */
+  returnDate?: string
   returnTime?: string
   passengers: number
   note: string

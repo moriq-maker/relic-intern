@@ -14,7 +14,7 @@ import { checkOutDate, legsComplete, stayDays, stayLegs, validateLegs, type Outi
 import { useDraft } from './draft'
 import { PlacePickerDialog } from './PlacePicker'
 
-export const STAY_STEPS = ['宿泊プラン', '確認・お支払い']
+export const STAY_STEPS = ['宿泊', '確認・お支払い']
 
 export default function BookStay() {
   const { places } = useDb()
@@ -43,7 +43,7 @@ export default function BookStay() {
   return (
     <div className="px-4 pb-32 pt-5">
       <Stepper steps={STAY_STEPS} current={0} />
-      <h1 className="mb-1 mt-6 text-xl font-bold">宿泊プランの送迎を予約</h1>
+      <h1 className="mb-1 mt-6 text-xl font-bold">宿泊の送迎を予約</h1>
       <p className="mb-5 text-sm text-muted-foreground">宿に着く時刻、滞在中のお出かけ、帰る時刻をまとめて決められます。</p>
 
       <div className="grid gap-6 lg:grid-cols-2">

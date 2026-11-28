@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
 import { Field, Textarea } from '@/components/ui/form'
 import { LegTime } from '@/components/tourist/LegTime'
-import { timeToMin } from '@/lib/format'
+import { returnTimeOk } from '@/lib/legs'
 import { Stepper } from '@/components/common/misc'
 import { calcFare, listSlots, type Slot } from '@/lib/domain'
-import { addDays, toISODate, parseISODate, yen } from '@/lib/format'
+import { addDays, formatDate, toISODate, parseISODate, yen } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useDraft } from './draft'
 import { BOOK_STEPS } from './BookRoute'
@@ -41,7 +41,8 @@ export default function BookDateTime() {
   const dayFull = !dayClosed && slots.length > 0 && bookable.length === 0
   const selected = slots.find((s) => s.time === draft.time)
   const slotOk = selected && (selected.status === 'available' || selected.status === 'few')
-  const returnOk = !draft.returnEnabled || (!!draft.returnTime && !!draft.time && timeToMin(draft.returnTime) - timeToMin(draft.time) >= 60)
+  const returnDate = draft.date // 日帰りのため帰りも同じ日
+  const returnOk = !draft.returnEnabled || returnTimeOk({ date: draft.date, time: draft.time, returnDate, returnTime: draft.returnTime })
   const valid = slotOk && returnOk
   const total = quote.total * (draft.returnEnabled ? 2 : 1)
 
@@ -65,7 +66,7 @@ export default function BookDateTime() {
               <button
                 role="option"
                 aria-selected={active}
-                onClick={() => patch({ date: d, time: undefined })}
+                onClick={() => patch({ date: d, time: undefined, returnTime: undefined })}
                 className={cn(
                   'flex h-[72px] w-14 flex-col items-center justify-center rounded-xl border text-sm',
                   active ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:bg-muted',
@@ -127,10 +128,10 @@ export default function BookDateTime() {
       <label className="mt-6 flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked, returnTime: undefined })} className="h-5 w-5 accent-[hsl(174_82%_30%)]" />帰りの送迎も予約する（往復）</label>
       {draft.returnEnabled && (
         <div className="mt-3 rounded-md border bg-muted/50 p-3">
-          <Field label={`帰り：${to.name} → ${from.name} の乗車時刻`} hint="行きの出発から1時間以上あけて選んでください。">
-            <LegTime id="return-time" placeId={to.id} date={draft.date} passengers={draft.passengers} value={draft.returnTime} onChange={(t) => patch({ returnTime: t })} />
+          <Field className="mt-3" label={`帰り：${to.name} → ${from.name} の乗車時刻`} hint="同じ日の帰りです。行きの出発から1時間以上あけて選んでください（宿泊の場合は、トップの「宿泊」から予約できます）。">
+            <LegTime id="return-time" placeId={to.id} date={returnDate} passengers={draft.passengers} value={draft.returnTime} onChange={(t) => patch({ returnTime: t })} />
           </Field>
-          {draft.returnTime && draft.time && !returnOk && <p className="mt-2 text-xs font-bold text-destructive">帰りの時刻は、行きの出発より1時間以上後にしてください。</p>}
+          {draft.returnTime && draft.time && !returnOk && <p className="mt-2 text-xs font-bold text-destructive">同じ日の帰りは、行きの出発より1時間以上後にしてください。</p>}
         </div>
       )}
 
