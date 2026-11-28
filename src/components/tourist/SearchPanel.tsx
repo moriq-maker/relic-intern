@@ -12,7 +12,7 @@ import { checkOutDate } from '@/lib/legs'
 
 const dateRange = () => ({ min: toISODate(new Date()), max: toISODate(addDays(new Date(), 60)) })
 
-/** トップの検索フォーム（片道・往復 / 宿泊プラン） */
+/** トップの検索フォーム（日帰り / 宿泊） */
 export function SearchPanel({ className }: { className?: string }) {
   const { places } = useDb()
   const { draft, patch, patchStay } = useDraft()
@@ -41,13 +41,13 @@ export function SearchPanel({ className }: { className?: string }) {
   return (
     <div className={cn('bg-card', className)}>
       <div role="tablist" className="grid grid-cols-2 border-b">
-        {([['oneway', '片道・往復'], ['stay', '宿泊プラン']] as const).map(([k, label]) => (
+        {([['oneway', '日帰り'], ['stay', '宿泊']] as const).map(([k, label]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setTried(false) }}
             className={cn('-mb-px border-b-[3px] py-3 text-sm font-bold', tab === k ? 'border-accent text-foreground' : 'border-transparent text-muted-foreground')}>{label}</button>
         ))}
       </div>
       <div className="space-y-2.5 p-4">
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Flag className="h-3.5 w-3.5" />{tab === 'oneway' ? 'いすみ市内の送迎を検索' : '宿泊中の外出も、まとめて予約'}</p>
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Flag className="h-3.5 w-3.5" />{tab === 'oneway' ? '日帰りの送迎を検索（往復も予約できます）' : '宿泊中の外出も、まとめて予約'}</p>
         {tab === 'oneway' ? (
           <>
             <FieldRow icon={<MapPin />} label="出発地" onClick={() => setPicker('from')} invalid={tried && !from}>{from?.name ?? <span className="text-muted-foreground">選択してください</span>}</FieldRow>
@@ -66,9 +66,9 @@ export function SearchPanel({ className }: { className?: string }) {
           </>
         )}
         {tried && ((tab === 'oneway' && (!from || !to)) || (tab === 'stay' && !lodging)) && <p className="text-xs font-bold text-destructive">赤い枠の項目を選んでください。</p>}
-        <Button variant="accent" size="lg" className="mt-1 h-12 w-full text-base font-bold" onClick={go}>{tab === 'oneway' ? '空き状況を検索' : '宿泊プランをつくる'}</Button>
-        <Button variant="outline" size="lg" className="h-11 w-full border-primary text-sm font-bold text-primary hover:bg-primary-soft" onClick={() => nav(tab === 'oneway' ? '/book/route' : '/book/route')}>
-          {tab === 'oneway' ? '地図やおすすめから行き先を選ぶ' : '片道・往復の予約はこちら'}
+        <Button variant="accent" size="lg" className="mt-1 h-12 w-full text-base font-bold" onClick={go}>{tab === 'oneway' ? '空き状況を検索' : '宿泊の送迎を予約する'}</Button>
+        <Button variant="outline" size="lg" className="h-11 w-full border-primary text-sm font-bold text-primary hover:bg-primary-soft" onClick={() => nav(tab === 'oneway' ? '/book/route' : '/spots?type=lodging')}>
+          {tab === 'oneway' ? '地図やおすすめから行き先を選ぶ' : '宿を探す'}
         </Button>
       </div>
 

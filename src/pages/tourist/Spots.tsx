@@ -75,8 +75,8 @@ export function SpotDetail() {
       <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t bg-card md:static md:mt-6 md:border-0 md:bg-transparent">
         <div className="mx-auto max-w-5xl px-4 py-3 sm:px-8 md:py-0">
           <div className="flex flex-col gap-2 md:flex-row">
-            <Button variant="accent" size="lg" className="w-full font-bold md:w-auto md:px-10" onClick={() => { patch({ mode: 'oneway', destinationId: p.id, pickupId: p.category === 'station' ? p.id : 'p-ohara-st', time: undefined }); nav('/book/datetime') }}>{p.category === 'lodging' ? 'この宿までの送迎を予約' : 'ここへ行く送迎を予約'}</Button>
-            {p.category === 'lodging' && <Button variant="outline" size="lg" className="w-full border-primary font-bold text-primary md:w-auto md:px-10" onClick={() => { patchStay({ lodgingId: p.id, outings: [], arrivalTime: undefined, departTime: undefined }); patch({ mode: 'stay' }); nav('/book/stay') }}>この宿の宿泊プランで予約</Button>}
+            {p.category === 'lodging' && <Button variant="accent" size="lg" className="w-full font-bold md:w-auto md:px-10" onClick={() => { patchStay({ lodgingId: p.id, outings: [], arrivalTime: undefined, departTime: undefined }); patch({ mode: 'stay' }); nav('/book/stay') }}>この宿に宿泊して送迎を予約</Button>}
+            <Button variant={p.category === 'lodging' ? 'outline' : 'accent'} size="lg" className={p.category === 'lodging' ? 'w-full border-primary font-bold text-primary md:w-auto md:px-10' : 'w-full font-bold md:w-auto md:px-10'} onClick={() => { patch({ mode: 'oneway', destinationId: p.id, pickupId: p.category === 'station' ? p.id : 'p-ohara-st', time: undefined }); nav('/book/datetime') }}>{p.category === 'lodging' ? '送迎のみ予約（日帰り）' : 'ここへ行く送迎を予約（日帰り）'}</Button>
           </div>
         </div>
       </div>
