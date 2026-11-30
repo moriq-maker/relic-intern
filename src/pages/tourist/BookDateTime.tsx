@@ -125,7 +125,7 @@ export default function BookDateTime() {
         })}
       </div>
 
-      <label className="mt-6 flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked, returnTime: undefined })} className="h-5 w-5 accent-primary" />帰りの送迎も予約する（往復）</label>
+      <label className="mt-6 flex min-h-11 items-center gap-2.5 text-sm font-bold"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked, returnTime: undefined })} className="h-5 w-5 accent-primary" />帰りの送迎も予約する（往復）</label>
       {draft.returnEnabled && (
         <div className="mt-3 rounded-md border bg-muted/50 p-3">
           <Field className="mt-3" label={`帰り：${to.name} → ${from.name} の乗車時刻`} hint="同じ日の帰りです。行きの出発から1時間以上あけて選んでください（宿泊の場合は、トップの「宿泊」から予約できます）。">

@@ -27,7 +27,12 @@
     --radius: 0.625rem;
   }
   * { @apply border-border; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 7rem; scroll-padding-bottom: 6rem; }
+  @media (min-width: 1024px) { html { scroll-padding-top: 11rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    .group:hover .group-hover\:scale-105 { transform: none; }
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: 'palt';
@@ -51,7 +56,7 @@
   --background: 0 0% 100%;
   --primary: 174 86% 26%;
   --primary-soft: 172 45% 94%;
-  --accent: 27 96% 44%;
+  --accent: 24 96% 39%; /* 白文字で 4.5:1 以上 */
   --accent-foreground: 0 0% 100%;
   --muted: 200 18% 96%;
   --secondary: 200 18% 94%;
