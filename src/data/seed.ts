@@ -7,7 +7,7 @@ import { addDays, addMinutes, minToTime, timeToMin, toISODate, weekdayOf } from 
 import { calcFare, driverReward, onDutyDrivers } from '@/lib/domain'
 import { areas, drivers, operators, places, tourists } from './master'
 
-export const DB_VERSION = 5
+export const DB_VERSION = 6
 
 function rng(seed: number) {
   return () => {
@@ -108,17 +108,17 @@ export function buildSeed(): DbState {
   const h1 = dayStr(-12)
   const h2 = dayStr(-27)
   const hist = [h1, h2].map((date, i) =>
-    mk({ date, time: i ? '11:00' : '09:30', from: 'p-ohara-st', to: i ? 'p-seafood' : 'p-lighthouse', pax: 2, touristId: 't-1', status: 'completed', driverId: i ? 'd-2' : 'd-1', trip: 'done', pay: 'card', created: addDays(new Date(`${date}T09:00:00`), -5) }),
+    mk({ date, time: i ? '11:00' : '09:30', from: 'p-ohara-st', to: i ? 'p-ebiya' : 'p-lighthouse', pax: 2, touristId: 't-1', status: 'completed', driverId: i ? 'd-2' : 'd-1', trip: 'done', pay: 'card', created: addDays(new Date(`${date}T09:00:00`), -5) }),
   )
   void hist
-  mk({ date: dayStr(-5), time: '13:00', from: 'p-taito-st', to: 'p-inn', pax: 3, touristId: 't-1', status: 'cancelled', pay: 'card' })
+  mk({ date: dayStr(-5), time: '13:00', from: 'p-taito-st', to: 'p-sotobo', pax: 3, touristId: 't-1', status: 'cancelled', pay: 'card' })
 
   // --- 今日 ---
   const t0 = dayStr(0)
   mk({ date: t0, time: '09:00', from: 'p-ohara-st', to: 'p-asaichi', pax: 2, touristId: 't-5', status: 'completed', driverId: 'd-4', trip: 'done', pay: 'paypay', created: addDays(today, -4) })
-  mk({ date: t0, time: '10:30', from: 'p-taito-st', to: 'p-surfcafe', pax: 1, touristId: 't-9', status: 'approved', driverId: 'd-2', trip: 'riding', pay: 'card', created: addDays(today, -3) })
+  mk({ date: t0, time: '10:30', from: 'p-taito-st', to: 'p-sotobo', pax: 1, touristId: 't-9', status: 'approved', driverId: 'd-2', trip: 'riding', pay: 'card', created: addDays(today, -3) })
   mk({ date: t0, time: '12:00', from: 'p-ohara-st', to: 'p-lighthouse', pax: 2, touristId: 't-3', status: 'approved', driverId: 'd-1', trip: 'assigned', pay: 'card', created: addDays(today, -3), note: '大きめのスーツケースが1つあります。' })
-  mk({ date: t0, time: '14:00', from: 'p-kuni-st', to: 'p-onsen', pax: 2, touristId: 't-6', status: 'approved', driverId: null, trip: null, pay: 'paypay', created: addDays(today, -1) })
+  mk({ date: t0, time: '14:00', from: 'p-kuni-st', to: 'p-tokoro', pax: 2, touristId: 't-6', status: 'approved', driverId: null, trip: null, pay: 'paypay', created: addDays(today, -1) })
   mk({ date: t0, time: '15:30', from: 'p-ohara-st', to: 'p-ohara-beach', pax: 3, touristId: 't-10', status: 'requested', pay: 'card', created: new Date() })
 
   // --- 明日以降 ---
@@ -131,29 +131,29 @@ export function buildSeed(): DbState {
   const dutyA = onDutyDrivers(drivers, op.id, dA)
   const slots10 = ['10:00', '10:00', '10:30', '10:30', '10:00', '10:30']
   for (let i = 0; i <= dutyA.length && i < slots10.length; i++) {
-    const to = ['p-lighthouse', 'p-asaichi', 'p-terrace', 'p-seafood', 'p-ohara-beach', 'p-onsen'][i]
+    const to = ['p-lighthouse', 'p-asaichi', 'p-kaiyuji', 'p-ebiya', 'p-ohara-beach', 'p-tokoro'][i]
     mk({
       date: dA, time: slots10[i], from: i % 2 ? 'p-ohara-st' : 'p-kuni-st', to,
       pax: 2, touristId: tourists[2 + i].id, status: i < 3 ? 'approved' : 'requested',
       driverId: null, pay: i % 2 ? 'paypay' : 'card', created: addDays(today, -1),
     })
   }
-  mk({ date: dA, time: '14:30', from: 'p-ohara-st', to: 'p-inn', pax: 2, touristId: 't-11', status: 'requested', pay: 'card', created: new Date() })
+  mk({ date: dA, time: '14:30', from: 'p-ohara-st', to: 'p-sotobo', pax: 2, touristId: 't-11', status: 'requested', pay: 'card', created: new Date() })
 
   // 明後日の14:00台は満席 (空き枠なし状態のデモ)
   const dutyB = onDutyDrivers(drivers, op.id, dB)
   dutyB.forEach((d, i) =>
     mk({
-      date: dB, time: i % 2 ? '14:30' : '14:00', from: 'p-ohara-st', to: pick(['p-lighthouse', 'p-terrace', 'p-asaichi']),
+      date: dB, time: i % 2 ? '14:30' : '14:00', from: 'p-ohara-st', to: pick(['p-lighthouse', 'p-kaiyuji', 'p-asaichi']),
       pax: 2, touristId: tourists[3 + i].id, status: 'approved', driverId: d.id, trip: 'assigned', pay: 'card', created: addDays(today, -2),
     }),
   )
-  mk({ date: dB, time: '09:30', from: 'p-kuni-st', to: 'p-engawa', pax: 4, touristId: 't-12', status: 'approved', driverId: null, pay: 'card', created: addDays(today, -1) })
+  mk({ date: dB, time: '09:30', from: 'p-kuni-st', to: 'p-takahide', pax: 4, touristId: 't-12', status: 'approved', driverId: null, pay: 'card', created: addDays(today, -1) })
 
   // 佐藤 美咲の予約 (今後)
   const dutyC = onDutyDrivers(drivers, op.id, dC)
   mk({ date: dC, time: '10:30', from: 'p-ohara-st', to: 'p-asaichi', pax: 2, touristId: 't-1', status: 'approved', driverId: (dutyC.find((d) => d.id === 'd-2') ?? dutyC[0]).id, trip: 'assigned', pay: 'card', created: addDays(today, -1), note: 'お昼は海鮮丼が食べたいです。' })
-  mk({ date: dayStr(open[3]), time: '13:00', from: 'p-ohara-st', to: 'p-onsen', pax: 2, touristId: 't-1', status: 'requested', pay: 'paypay', created: new Date() })
+  mk({ date: dayStr(open[3]), time: '13:00', from: 'p-ohara-st', to: 'p-tokoro', pax: 2, touristId: 't-1', status: 'requested', pay: 'paypay', created: new Date() })
 
   // 補助: 実運用っぽい分布のため、さらに先の予約を少量
   for (const n of open.slice(3, 7)) {

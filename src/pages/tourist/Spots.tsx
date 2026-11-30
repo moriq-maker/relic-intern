@@ -23,7 +23,7 @@ export function SpotList() {
   return (
     <div className="px-4 pt-5">
       <h1 className="text-xl font-bold lg:text-2xl">宿・観光スポットを探す</h1>
-      <p className="mb-4 mt-1.5 text-sm text-muted-foreground">いすみ市のスポットと宿（サンプルデータ）。気になる場所から送迎を予約できます。</p>
+      <p className="mb-4 mt-1.5 text-sm text-muted-foreground">いすみ市に実在するスポット・宿・お店です。気になる場所から送迎を予約できます（各施設との提携はなく、営業状況・料金・空室はデモ用です）。</p>
       <input value={q} onChange={(e) => set('q', e.target.value)} placeholder="名前・キーワードで絞り込み" aria-label="キーワード" className="mb-3 h-11 w-full rounded-md border border-input px-3 text-sm lg:max-w-md" />
       <div role="tablist" className="mb-4 flex border-b">
         {tabs.map(([k, label]) => (

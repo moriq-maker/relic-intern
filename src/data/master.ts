@@ -1,6 +1,7 @@
 /**
  * マスターデータ (千葉県いすみ市モデル)
- * ※ すべてデモ用サンプルです。実在の運行状況・料金・施設情報とは異なります。
+ * 施設・場所は実在するものを、公開情報（予約サイト・自治体・観光サイト・国土地理院の住所検索）で確認して収録。
+ * ただし各施設・運行事業者との提携はなく、営業状況・料金・空室・運行はすべてデモ用の架空データ。
  */
 import type { Area, Driver, Operator, Place, Tourist } from '@/types'
 import credits from './photoCredits.json'
@@ -9,7 +10,7 @@ import credits from './photoCredits.json'
 /** 写真表示の切替。false の間はイラスト(SceneImage)を表示する。写真ファイルは public/photos に残してある */
 export const USE_PHOTOS = false
 /** ユーザーから提供された写真がある場所。USE_PHOTOS に関係なく常に写真を表示する */
-const OWN_PHOTO_IDS = new Set(['p-lighthouse', 'p-ohara-beach', 'p-asaichi', 'p-terrace', 'p-rapeseed'])
+const OWN_PHOTO_IDS = new Set(['p-lighthouse', 'p-ohara-beach', 'p-asaichi'])
 export const photoOf = (id: string): string | undefined =>
   OWN_PHOTO_IDS.has(id) || (USE_PHOTOS && (credits as Record<string, unknown>)[id]) ? `/photos/${id}.jpg` : undefined
 
@@ -45,92 +46,35 @@ export const operators: Operator[] = [
 ]
 
 const areasRaw: Area[] = [
-  {
-    id: 'a-ohara',
-    name: '大原・港エリア',
-    description: '大原駅周辺から漁港・海岸へ。朝市や海鮮グルメを巡るなら。',
-    operatorId: 'op-1',
-    status: 'active',
-    serviceStart: '08:00',
-    serviceEnd: '18:00',
-    closedWeekdays: [3],
-    scene: 'harbor',
-  },
-  {
-    id: 'a-taito',
-    name: '太東・海岸エリア',
-    description: '灯台と砂浜、サーフカフェ。海沿いの宿への送迎も。',
-    operatorId: 'op-1',
-    status: 'active',
-    serviceStart: '08:00',
-    serviceEnd: '18:00',
-    closedWeekdays: [3],
-    scene: 'lighthouse',
-  },
-  {
-    id: 'a-kuniyoshi',
-    name: '国吉・里山エリア',
-    description: 'いすみ鉄道の沿線、棚田や古民家カフェ、里山の温泉へ。',
-    operatorId: 'op-1',
-    status: 'active',
-    serviceStart: '08:30',
-    serviceEnd: '17:30',
-    closedWeekdays: [3],
-    scene: 'terrace',
-  },
-  {
-    id: 'a-nakagawa',
-    name: '上総中川エリア',
-    description: '現在、運行開始に向けて準備中です。',
-    operatorId: 'op-2',
-    status: 'preparing',
-    serviceStart: '09:00',
-    serviceEnd: '17:00',
-    closedWeekdays: [3],
-    scene: 'forest',
-  },
+  { id: 'a-ohara', name: '大原・港エリア', description: '大原駅周辺から大原漁港へ。港の朝市や海の幸、海水浴場を巡るなら。', operatorId: 'op-1', status: 'active', serviceStart: '08:00', serviceEnd: '18:00', closedWeekdays: [3], scene: 'harbor' },
+  { id: 'a-taito', name: '太東・海岸エリア', description: '九十九里浜の南端、太東埼灯台と海沿いの宿へ。', operatorId: 'op-1', status: 'active', serviceStart: '08:00', serviceEnd: '18:00', closedWeekdays: [3], scene: 'lighthouse' },
+  { id: 'a-kuniyoshi', name: '国吉・里山エリア', description: 'いすみ鉄道の沿線、古刹や牧場、里山の古民家の宿へ。', operatorId: 'op-1', status: 'active', serviceStart: '08:30', serviceEnd: '17:30', closedWeekdays: [3], scene: 'terrace' },
+  { id: 'a-nakagawa', name: '上総中川エリア', description: '現在、運行開始に向けて準備中です。', operatorId: 'op-2', status: 'preparing', serviceStart: '09:00', serviceEnd: '17:00', closedWeekdays: [3], scene: 'forest' },
 ]
 
 const placesRaw: Place[] = [
-  // --- 駅 ---
-  { id: 'p-ohara-st', name: '大原駅', category: 'station', areaId: 'a-ohara', lat: 35.2536, lng: 140.3897, address: 'いすみ市大原（JR外房線・いすみ鉄道）', description: 'JR外房線といすみ鉄道が乗り入れる、いすみ市の玄関口。', scene: 'station', tags: ['JR外房線', 'いすみ鉄道'], recommended: false, pickupEnabled: true },
-  { id: 'p-taito-st', name: '太東駅', category: 'station', areaId: 'a-taito', lat: 35.3042, lng: 140.4172, address: 'いすみ市岬町（JR外房線）', description: '太東海岸や灯台の最寄り駅。', scene: 'station', tags: ['JR外房線'], recommended: false, pickupEnabled: true },
-  { id: 'p-kuni-st', name: '国吉駅', category: 'station', areaId: 'a-kuniyoshi', lat: 35.2756, lng: 140.3305, address: 'いすみ市国吉（いすみ鉄道）', description: 'いすみ鉄道の沿線駅。春は菜の花、秋は田園の景色が人気。', scene: 'rail', tags: ['いすみ鉄道'], recommended: false, pickupEnabled: true },
-  { id: 'p-nakagawa-st', name: '上総中川駅', category: 'station', areaId: 'a-nakagawa', lat: 35.2905, lng: 140.2985, address: 'いすみ市（いすみ鉄道）', description: 'いすみ鉄道の沿線駅。', scene: 'rail', tags: ['いすみ鉄道'], recommended: false, pickupEnabled: true },
-  // --- 観光 ---
-  { id: 'p-lighthouse', name: '太東崎灯台', category: 'sightseeing', areaId: 'a-taito', lat: 35.3095, lng: 140.4385, address: 'いすみ市岬町（デモ）', description: '太平洋を見渡す白い灯台。断崖の上から九十九里の海岸線を一望できます。', scene: 'lighthouse', tags: ['絶景', '海', '散策'], recommended: true, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-ohara-beach', name: '大原海岸', category: 'sightseeing', areaId: 'a-ohara', lat: 35.2491, lng: 140.4168, address: 'いすみ市大原（デモ）', description: '遠浅の砂浜が続く海水浴場。夏はサーファーでにぎわいます。', scene: 'sea', tags: ['海', 'サーフィン', '写真'], recommended: true, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-asaichi', name: '大原漁港 朝市広場', category: 'sightseeing', areaId: 'a-ohara', lat: 35.2445, lng: 140.4098, address: 'いすみ市大原（デモ）', description: '水揚げされたばかりの魚介や干物が並ぶ市場。伊勢えびの産地として知られます。', scene: 'harbor', tags: ['市場', '海鮮', '買い物'], recommended: true, pickupEnabled: true, stayMinutes: 45 },
-  { id: 'p-terrace', name: '里山の棚田展望台', category: 'sightseeing', areaId: 'a-kuniyoshi', lat: 35.2867, lng: 140.3352, address: 'いすみ市（デモ）', description: '段々に連なる田んぼを見下ろす展望スポット。夕暮れ時の景色が格別です。', scene: 'terrace', tags: ['絶景', '里山', '写真'], recommended: true, pickupEnabled: true, stayMinutes: 40 },
-  { id: 'p-rapeseed', name: 'いすみ鉄道 菜の花ビュースポット', category: 'sightseeing', areaId: 'a-kuniyoshi', lat: 35.2698, lng: 140.3441, address: 'いすみ市（デモ）', description: '線路沿いに広がる菜の花畑と、のどかなローカル線の風景。', scene: 'rail', tags: ['鉄道', '写真', '季節の花'], recommended: true, pickupEnabled: true, stayMinutes: 40 },
-  // --- 飲食 ---
-  { id: 'p-seafood', name: '海鮮食堂 港のまるさん', category: 'restaurant', areaId: 'a-ohara', lat: 35.2467, lng: 140.4072, address: 'いすみ市大原（デモ）', description: '漁港直送の刺身定食と、名物の海鮮丼。昼どきは行列ができる人気店。', scene: 'food', tags: ['海鮮', 'ランチ'], recommended: true, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-engawa', name: '古民家カフェ 縁側', category: 'restaurant', areaId: 'a-kuniyoshi', lat: 35.2782, lng: 140.3398, address: 'いすみ市国吉（デモ）', description: '築100年の古民家で味わう、地元野菜のランチとスイーツ。', scene: 'cafe', tags: ['カフェ', '古民家'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-surfcafe', name: '太東ビーチ サーフカフェ', category: 'restaurant', areaId: 'a-taito', lat: 35.2972, lng: 140.4251, address: 'いすみ市岬町（デモ）', description: '海を眺めながらコーヒーと軽食を。テラス席が人気です。', scene: 'terrace', tags: ['カフェ', '海'], recommended: false, pickupEnabled: true, stayMinutes: 50 },
-  // --- 宿泊 ---
-  { id: 'p-inn', name: '海辺の宿 いすみ庵', category: 'lodging', areaId: 'a-taito', lat: 35.3011, lng: 140.4302, address: 'いすみ市岬町（デモ）', description: '海まで徒歩3分の小さな宿。夕食は地魚の舟盛りが評判。', scene: 'inn', tags: ['宿', '海'], recommended: false, pickupEnabled: true },
-  { id: 'p-onsen', name: '里山の湯 ほたる', category: 'lodging', areaId: 'a-kuniyoshi', lat: 35.2921, lng: 140.3214, address: 'いすみ市（デモ）', description: '田園に囲まれた日帰り入浴もできる温泉宿。', scene: 'onsen', tags: ['温泉', '宿'], recommended: true, pickupEnabled: true, stayMinutes: 90 },
-  { id: 'p-guest', name: '大原ゲストハウス 潮騒', category: 'lodging', areaId: 'a-ohara', lat: 35.2514, lng: 140.3951, address: 'いすみ市大原（デモ）', description: '駅から近いサーファー御用達のゲストハウス。', scene: 'inn', tags: ['宿', '駅近'], recommended: false, pickupEnabled: true },
-
-  // --- 追加: 観光スポット ---
-  { id: 'p-hiaura', name: '日在浦 海の展望ポイント', category: 'sightseeing', areaId: 'a-ohara', lat: 35.2483, lng: 140.4041, address: 'いすみ市大原（デモ）', description: '入り江と岩礁が続く景勝地。朝日と夕日の写真撮影に人気です。', scene: 'sea', tags: ['絶景', '海', '写真'], recommended: true, pickupEnabled: true, stayMinutes: 45 },
-  { id: 'p-shrine', name: '大原の杜 古社', category: 'sightseeing', areaId: 'a-ohara', lat: 35.2612, lng: 140.3902, address: 'いすみ市大原（デモ）', description: '大きな杉に囲まれた静かな神社。朝の散策にぴったりです。', scene: 'forest', tags: ['神社', '散策'], recommended: false, pickupEnabled: true, stayMinutes: 30 },
-  { id: 'p-sake', name: '地酒の蔵 見学処', category: 'sightseeing', areaId: 'a-ohara', lat: 35.2561, lng: 140.3826, address: 'いすみ市大原（デモ）', description: '地元の酒蔵を見学し、試飲や買い物が楽しめます（運転者は試飲不可）。', scene: 'cafe', tags: ['体験', 'お土産'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-taito-park', name: '太東海浜公園', category: 'sightseeing', areaId: 'a-taito', lat: 35.3004, lng: 140.4291, address: 'いすみ市岬町（デモ）', description: '広い砂浜と松林の公園。ピクニックや海辺の散歩に。', scene: 'sea', tags: ['海', '公園', '家族向け'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-sunrise', name: '日の出ヶ丘 展望台', category: 'sightseeing', areaId: 'a-taito', lat: 35.3112, lng: 140.4156, address: 'いすみ市岬町（デモ）', description: '水平線から昇る朝日を望む小高い丘の展望台。', scene: 'terrace', tags: ['絶景', '朝日'], recommended: true, pickupEnabled: true, stayMinutes: 40 },
-  { id: 'p-hotaru', name: '蛍の里 散策路', category: 'sightseeing', areaId: 'a-kuniyoshi', lat: 35.2953, lng: 140.3101, address: 'いすみ市（デモ）', description: '小川沿いの里山散策路。初夏には蛍が舞います。', scene: 'forest', tags: ['里山', '散策'], recommended: false, pickupEnabled: true, stayMinutes: 50 },
-  { id: 'p-ichigo', name: '里山いちご狩り農園', category: 'sightseeing', areaId: 'a-kuniyoshi', lat: 35.2702, lng: 140.3512, address: 'いすみ市（デモ）', description: '季節の果物狩りが楽しめる農園。家族連れに人気です。', scene: 'farm', tags: ['体験', '家族向け'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
-  // --- 追加: 飲食 ---
-  { id: 'p-sushi', name: '寿司処 いすみ浜', category: 'restaurant', areaId: 'a-ohara', lat: 35.2481, lng: 140.4012, address: 'いすみ市大原（デモ）', description: '地魚の握りと伊勢えびの味噌汁が人気の寿司店。', scene: 'sushi', tags: ['海鮮', '寿司'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
-  { id: 'p-bakery', name: '里山ベーカリー 麦の穂', category: 'restaurant', areaId: 'a-kuniyoshi', lat: 35.2811, lng: 140.3362, address: 'いすみ市国吉（デモ）', description: '地元の小麦と米粉のパンが並ぶ小さなパン屋。', scene: 'bread', tags: ['パン', 'カフェ'], recommended: false, pickupEnabled: true, stayMinutes: 30 },
-  // --- 追加: 宿泊 ---
-  { id: 'p-sakura', name: '旅館 さくら荘', category: 'lodging', areaId: 'a-ohara', lat: 35.2531, lng: 140.4006, address: 'いすみ市大原（デモ）', description: '漁港近くの昔ながらの旅館。朝獲れの魚の朝食が自慢。', scene: 'ryokan', tags: ['旅館', '朝食つき'], recommended: false, pickupEnabled: true },
-  { id: 'p-misaki', name: '民宿 みさき荘', category: 'lodging', areaId: 'a-taito', lat: 35.3052, lng: 140.4252, address: 'いすみ市岬町（デモ）', description: '家族経営のあたたかい民宿。海まで歩いてすぐ。', scene: 'ryokan', tags: ['民宿', '海'], recommended: false, pickupEnabled: true },
-  { id: 'p-pension', name: 'ペンション 潮風', category: 'lodging', areaId: 'a-taito', lat: 35.3068, lng: 140.4331, address: 'いすみ市岬町（デモ）', description: '灯台の近くにある洋風のペンション。', scene: 'inn', tags: ['ペンション', '灯台近く'], recommended: false, pickupEnabled: true },
-  { id: 'p-resort', name: '海の見えるホテル いすみ', category: 'lodging', areaId: 'a-taito', lat: 35.2951, lng: 140.4341, address: 'いすみ市岬町（デモ）', description: '全室オーシャンビューのホテル。大浴場あり。', scene: 'hotel', tags: ['ホテル', '絶景'], recommended: true, pickupEnabled: true },
-  { id: 'p-koimin', name: '古民家の宿 縁（えにし）', category: 'lodging', areaId: 'a-kuniyoshi', lat: 35.2763, lng: 140.3481, address: 'いすみ市（デモ）', description: '1日1組限定の古民家一棟貸し。囲炉裏のある暮らしを体験。', scene: 'kominka', tags: ['古民家', '一棟貸し'], recommended: true, pickupEnabled: true },
-  { id: 'p-glamp', name: 'いすみ里山グランピング', category: 'lodging', areaId: 'a-kuniyoshi', lat: 35.2992, lng: 140.3162, address: 'いすみ市（デモ）', description: '森の中のテントヴィラ。満天の星空とバーベキュー。', scene: 'tent', tags: ['グランピング', '星空'], recommended: true, pickupEnabled: true },
+  { id: 'p-ohara-st', name: '大原駅', category: 'station', areaId: 'a-ohara', lat: 35.25053, lng: 140.39072, address: 'いすみ市大原（JR外房線・いすみ鉄道）', description: 'JR外房線といすみ鉄道が乗り入れる、いすみ市の玄関口。', scene: 'station', tags: ['JR外房線', 'いすみ鉄道'], recommended: false, pickupEnabled: true },
+  { id: 'p-taito-st', name: '太東駅', category: 'station', areaId: 'a-taito', lat: 35.32011, lng: 140.38127, address: 'いすみ市（JR外房線）', description: 'JR外房線の駅。太東エリアの最寄り駅。', scene: 'station', tags: ['JR外房線'], recommended: false, pickupEnabled: true },
+  { id: 'p-kuni-st', name: '国吉駅', category: 'station', areaId: 'a-kuniyoshi', lat: 35.28047, lng: 140.31408, address: 'いすみ市国吉（いすみ鉄道）', description: 'いすみ鉄道の駅。国吉・里山エリアの最寄り駅。', scene: 'rail', tags: ['いすみ鉄道'], recommended: false, pickupEnabled: true },
+  { id: 'p-nakagawa-st', name: '上総中川駅', category: 'station', areaId: 'a-nakagawa', lat: 35.28269, lng: 140.28073, address: 'いすみ市（いすみ鉄道）', description: 'いすみ鉄道の駅。', scene: 'rail', tags: ['いすみ鉄道'], recommended: false, pickupEnabled: true },
+  { id: 'p-lighthouse', name: '太東埼灯台', category: 'sightseeing', areaId: 'a-taito', lat: 35.30727, lng: 140.41266, address: 'いすみ市岬町和泉3508', description: '九十九里浜の南端、太東埼の断崖にそびえる白い灯台。塔高16m、周辺から海岸線を見渡せます。', scene: 'lighthouse', tags: ['灯台', '海', '絶景'], recommended: true, pickupEnabled: true, stayMinutes: 60 },
+  { id: 'p-ohara-beach', name: '大原海水浴場', category: 'sightseeing', areaId: 'a-ohara', lat: 35.24968, lng: 140.40675, address: 'いすみ市大原（八幡岬の近く）', description: '遠浅の砂浜が続く海水浴場。シャワー・トイレ・監視所があります（遊泳は例年7月中旬〜8月下旬）。※座標は八幡岬付近の目安', scene: 'sea', tags: ['海', 'サーフィン', '海水浴'], recommended: true, pickupEnabled: true, stayMinutes: 60 },
+  { id: 'p-asaichi', name: '大原漁港 港の朝市', category: 'sightseeing', areaId: 'a-ohara', lat: 35.25512, lng: 140.40129, address: 'いすみ市大原11573（大原漁港）', description: '大原漁港で毎週日曜 8:00〜12:30 ごろに開かれる朝市。いすみ産の魚介や野菜などが並びます（荒天時は中止あり）。', scene: 'harbor', tags: ['朝市', '海鮮', '買い物'], recommended: true, pickupEnabled: true, stayMinutes: 60 },
+  { id: 'p-park', name: '大原公園（平和の鐘）', category: 'sightseeing', areaId: 'a-ohara', lat: 35.24578, lng: 140.39841, address: 'いすみ市大原9775', description: '1994年開園。丘の上から太平洋を望める公園で、平和の鐘があります。', scene: 'terrace', tags: ['公園', '展望'], recommended: false, pickupEnabled: true, stayMinutes: 40 },
+  { id: 'p-kido', name: '木戸泉酒造', category: 'sightseeing', areaId: 'a-ohara', lat: 35.25242, lng: 140.38759, address: 'いすみ市大原7635-1', description: '明治12年創業の酒蔵。大原駅から徒歩約4分。見学の可否は事前にご確認ください。', scene: 'cafe', tags: ['酒蔵', 'お土産'], recommended: false, pickupEnabled: true, stayMinutes: 40 },
+  { id: 'p-kaiyuji', name: '海雄寺（銅造釈迦涅槃像）', category: 'sightseeing', areaId: 'a-kuniyoshi', lat: 35.29517, lng: 140.32863, address: 'いすみ市万木133', description: '千葉県指定文化財の銅造釈迦涅槃像（全長約5mの寝釈迦）で知られる寺。', scene: 'forest', tags: ['寺', '文化財', '散策'], recommended: true, pickupEnabled: true, stayMinutes: 30 },
+  { id: 'p-ebiya', name: '海鮮・浜焼き 海老屋', category: 'restaurant', areaId: 'a-ohara', lat: 35.25371, lng: 140.3992, address: 'いすみ市大原10095-6', description: '大原漁港で獲れたイセエビや地ダコなどを扱う海鮮・浜焼きの店。大原駅から徒歩約10分。', scene: 'food', tags: ['海鮮', 'ランチ', '浜焼き'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
+  { id: 'p-isabaya', name: '漁協直営 いさばや', category: 'restaurant', areaId: 'a-ohara', lat: 35.25512, lng: 140.40129, address: 'いすみ市大原11573（大原漁港内）', description: '夷隅東部漁協直営の食堂・直売所。地ダコが名物です。', scene: 'food', tags: ['海鮮', '漁協直営'], recommended: false, pickupEnabled: true, stayMinutes: 60 },
+  { id: 'p-takahide', name: '高秀牧場 ミルク工房', category: 'restaurant', areaId: 'a-kuniyoshi', lat: 35.3275, lng: 140.30827, address: 'いすみ市須賀谷1339-1', description: '搾りたての牛乳を使ったジェラートなどが楽しめる牧場の工房。', scene: 'bread', tags: ['ジェラート', '牧場'], recommended: false, pickupEnabled: true, stayMinutes: 50 },
+  { id: 'p-denkuro', name: '旅館 伝九郎', category: 'lodging', areaId: 'a-ohara', lat: 35.25443, lng: 140.39624, address: 'いすみ市大原8988-5', description: 'JR大原駅から徒歩約10分の旅館。', scene: 'ryokan', tags: ['旅館', '駅近'], recommended: false, pickupEnabled: true },
+  { id: 'p-pfporto', name: 'PFリゾート・ポルト', category: 'lodging', areaId: 'a-ohara', lat: 35.2593, lng: 140.39774, address: 'いすみ市深堀1722-1', description: '公園に隣接し、海水浴場が近い海辺の1棟貸切の宿。愛犬と泊まれます。', scene: 'inn', tags: ['貸別荘', 'ペット可'], recommended: false, pickupEnabled: true },
+  { id: 'p-solas', name: 'ISUMI Glamping Resort & Spa SOLAS', category: 'lodging', areaId: 'a-ohara', lat: 35.22502, lng: 140.37091, address: 'いすみ市釈迦谷1610-1', description: 'グランピング施設。宿泊者向けのフィンランド式サウナがあります。', scene: 'tent', tags: ['グランピング', 'サウナ'], recommended: true, pickupEnabled: true },
+  { id: 'p-itsukiri', name: '五氣里（いつきり）', category: 'lodging', areaId: 'a-ohara', lat: 35.22914, lng: 140.34436, address: 'いすみ市下布施2891', description: '山を切り開いて造られた全20棟のリゾート。古民家をリノベーションしたヴィラ（温泉の湯船付き）やグランピングテントがあります。', scene: 'kominka', tags: ['リゾート', '古民家', '温泉'], recommended: true, pickupEnabled: true },
+  { id: 'p-tokoro', name: 'tokoro hotel Isumi', category: 'lodging', areaId: 'a-kuniyoshi', lat: 35.27818, lng: 140.33872, address: 'いすみ市下原55', description: '築100年以上の古民家を改修した、露天風呂とサウナ付きの一組限定の宿。', scene: 'kominka', tags: ['古民家', '一組限定', 'サウナ'], recommended: true, pickupEnabled: true },
+  { id: 'p-sotobo', name: '九十九里ヴィラ そとぼう', category: 'lodging', areaId: 'a-taito', lat: 35.29366, lng: 140.40399, address: 'いすみ市岬町和泉4427-1', description: '太東埼灯台の近くにあるオーシャンフロントの宿。', scene: 'hotel', tags: ['海', '絶景'], recommended: true, pickupEnabled: true },
+  { id: 'p-hermit', name: 'ハーミットたいとう', category: 'lodging', areaId: 'a-taito', lat: 35.31797, lng: 140.39386, address: 'いすみ市岬町中原484-1', description: '1日1組限定の貸切の宿。ペット可。', scene: 'inn', tags: ['貸切', 'ペット可'], recommended: false, pickupEnabled: true },
 ]
+
 
 export const areas: Area[] = areasRaw.map((a) => ({ ...a, photoUrl: photoOf(a.id) }))
 export const places: Place[] = placesRaw.map((p) => ({ ...p, photoUrl: photoOf(p.id) }))
