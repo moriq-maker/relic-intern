@@ -8,7 +8,10 @@ import credits from './photoCredits.json'
 /** 写真があるIDだけ /public/photos/<id>.jpg を返す。出典は photoCredits.json */
 /** 写真表示の切替。false の間はイラスト(SceneImage)を表示する。写真ファイルは public/photos に残してある */
 export const USE_PHOTOS = false
-export const photoOf = (id: string): string | undefined => (USE_PHOTOS && (credits as Record<string, unknown>)[id] ? `/photos/${id}.jpg` : undefined)
+/** ユーザーから提供された写真がある場所。USE_PHOTOS に関係なく常に写真を表示する */
+const OWN_PHOTO_IDS = new Set(['p-lighthouse', 'p-ohara-beach', 'p-asaichi', 'p-terrace', 'p-rapeseed'])
+export const photoOf = (id: string): string | undefined =>
+  OWN_PHOTO_IDS.has(id) || (USE_PHOTOS && (credits as Record<string, unknown>)[id]) ? `/photos/${id}.jpg` : undefined
 
 export const operators: Operator[] = [
   {
