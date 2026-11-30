@@ -66,13 +66,13 @@ export default function TouristLayout() {
 
       <header className="sticky top-10 z-30 border-b bg-card">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 lg:h-[72px]">
-          <button onClick={() => nav(-1)} className={cn('w-10 text-2xl text-muted-foreground lg:hidden', !inBooking && 'invisible')} aria-label="戻る">‹</button>
+          <button onClick={() => nav(-1)} className={cn('h-11 w-11 text-2xl text-muted-foreground lg:hidden', !inBooking && 'invisible')} aria-label="戻る">‹</button>
           <Link to="/" aria-label="地方シャトル ホーム" className="lg:mr-8"><Logo /></Link>
           <form onSubmit={(e) => { e.preventDefault(); nav(`/spots?q=${encodeURIComponent(q)}`) }} className="mx-auto hidden max-w-xl flex-1 lg:flex">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="宿・観光スポット・お店の名前で探す" aria-label="宿・観光スポットを探す" className="h-11 flex-1 rounded-l-md border border-r-0 border-input px-4 text-sm" />
             <button className="flex h-11 w-14 items-center justify-center rounded-r-md bg-accent text-accent-foreground" aria-label="検索"><Search className="h-5 w-5" /></button>
           </form>
-          <button onClick={() => setMenu(true)} className="w-10 text-primary lg:hidden" aria-label="メニューを開く"><Menu className="ml-auto h-7 w-7" /></button>
+          <button onClick={() => setMenu(true)} className="flex h-11 w-11 items-center justify-end text-primary lg:hidden" aria-label="メニューを開く"><Menu className="h-7 w-7" /></button>
           <Link to="/mypage" className="ml-6 hidden items-center gap-2 text-sm font-medium lg:flex"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft font-bold text-primary">{me.name.slice(0, 1)}</span>マイページ</Link>
         </div>
         {/* PC: グローバルナビ */}
@@ -110,7 +110,7 @@ export default function TouristLayout() {
           <ul className="mx-auto grid max-w-md grid-cols-4">
             {TABS.map(({ to, label, Icon, end }) => (
               <li key={to}>
-                <NavLink to={to} end={end} className={({ isActive }) => cn('flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold', isActive ? 'text-primary' : 'text-muted-foreground')}>
+                <NavLink to={to} end={end} className={({ isActive }) => cn('flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-bold', isActive ? 'text-primary' : 'text-muted-foreground')}>
                   {({ isActive }) => (<><Icon className={cn('h-6 w-6', isActive && 'fill-primary/15')} />{label}</>)}
                 </NavLink>
               </li>
