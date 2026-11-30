@@ -41,7 +41,7 @@ export default function Reservations() {
   const history = mine.filter(isPast).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))
 
   return (
-    <div className="px-4 pt-6 sm:px-8">
+    <div className="px-4 pt-6">
       <h1 className="mb-4 text-xl font-bold">予約状況</h1>
       <Tabs defaultValue="current">
         <TabsList>

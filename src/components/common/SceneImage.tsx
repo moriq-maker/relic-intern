@@ -190,6 +190,96 @@ const scenes: Record<SceneKind, () => ReactNode> = {
       <path d="M300 60l50 70M318 54l50 70" stroke="#7a5a3a" strokeWidth="6" strokeLinecap="round" />
     </>
   ),
+  ryokan: () => (
+    <>
+      <rect width="400" height="260" fill="#e3ecea" />
+      <circle cx="320" cy="62" r="26" fill="#f4deaa" />
+      <path d="M0 150q120-40 240-14t160-10v134H0z" fill="#9bb892" />
+      <rect y="200" width="400" height="60" fill="#d8cfb8" />
+      <rect x="70" y="128" width="260" height="72" fill="#f6f0e0" />
+      <path d="M50 132l30-34h240l30 34z" fill="#3b4a52" />
+      <path d="M50 132h300" stroke="#2a363c" strokeWidth="5" />
+      <rect x="170" y="150" width="60" height="50" fill="#5a3f33" />
+      <path d="M176 150h48v26h-48z" fill="#1f3a5f" />
+      <path d="M200 150v26" stroke="#e9ecef" strokeWidth="2" />
+      {[96, 126, 262, 292].map((x) => <rect key={x} x={x} y="150" width="22" height="30" fill="#f2b45a" stroke="#7a5a3a" strokeWidth="3" />)}
+      <ellipse cx="46" cy="170" rx="8" ry="11" fill="#c7503f" />
+      <path d="M340 200v-60M340 150c18-6 30 4 40 0M340 168c16-4 28 4 38 0" stroke="#4b6b43" strokeWidth="5" fill="none" strokeLinecap="round" />
+    </>
+  ),
+  kominka: () => (
+    <>
+      <rect width="400" height="260" fill="#d9e8ee" />
+      <circle cx="80" cy="60" r="24" fill="#f6e0a5" />
+      <path d="M0 150q140-34 280-8t120-4v122H0z" fill="#8fb27a" />
+      <rect y="206" width="400" height="54" fill="#6a9457" />
+      <rect x="90" y="140" width="220" height="68" fill="#efe4cb" />
+      <path d="M62 146L130 62h140l68 84z" fill="#b8924f" />
+      <path d="M62 146L130 62h140l68 84" fill="none" stroke="#8a6a35" strokeWidth="4" />
+      <path d="M100 120h200M84 134h232" stroke="#9c7a3e" strokeWidth="3" />
+      <g stroke="#5a3f33" strokeWidth="4"><path d="M110 160h180v42H110z" fill="#cfe1e6" /><path d="M155 160v42M200 160v42M245 160v42" /></g>
+      <path d="M340 208v-52" stroke="#6b4f3b" strokeWidth="8" />
+      <circle cx="340" cy="140" r="26" fill="#3f7457" />
+    </>
+  ),
+  tent: () => (
+    <>
+      <rect width="400" height="260" fill="#1f3b4d" />
+      {Array.from({ length: 26 }).map((_, i) => <circle key={i} cx={(i * 67) % 400} cy={10 + ((i * 41) % 110)} r={i % 3 ? 1.4 : 2.2} fill="#f6efd4" />)}
+      <circle cx="330" cy="50" r="18" fill="#f6efd4" />
+      <path d="M0 170l60-46 70 40 80-60 190 80v76H0z" fill="#2c5445" />
+      <rect y="200" width="400" height="60" fill="#25473a" />
+      <path d="M120 206a80 74 0 0 1 160 0z" fill="#f3e9d2" />
+      <path d="M120 206a80 74 0 0 1 160 0" fill="none" stroke="#d8cdb2" strokeWidth="3" />
+      <path d="M170 206a30 40 0 0 1 60 0z" fill="#f2b45a" />
+      <path d="M40 120l16 50H24zM40 96l20 56H20zM360 110l18 56h-36zM336 130l16 40h-32z" fill="#1f4034" />
+      <path d="M20 90q180 40 360-6" fill="none" stroke="#f6d98a" strokeWidth="2" strokeDasharray="1 14" strokeLinecap="round" />
+    </>
+  ),
+  hotel: () => (
+    <>
+      <rect width="400" height="260" fill="#cfe5ee" />
+      <circle cx="320" cy="56" r="26" fill="#f6e0a5" />
+      <rect y="130" width="400" height="70" fill="#4b8794" />
+      {waves(150)}
+      <rect y="200" width="400" height="60" fill="#e0d2ae" />
+      <rect x="110" y="60" width="150" height="148" fill="#f7f4ec" />
+      <rect x="110" y="60" width="150" height="14" fill="#3b4a52" />
+      {Array.from({ length: 4 }).map((_, r) => Array.from({ length: 5 }).map((__, c) => (
+        <rect key={`${r}-${c}`} x={122 + c * 27} y={86 + r * 29} width="16" height="16" fill={(r + c) % 3 === 0 ? '#f2b45a' : '#9cc3d1'} />
+      )))}
+      <rect x="168" y="178" width="34" height="30" fill="#3b4a52" />
+      <rect x="260" y="110" width="70" height="98" fill="#ece5d3" />
+      <rect x="260" y="110" width="70" height="8" fill="#3b4a52" />
+    </>
+  ),
+  sushi: () => (
+    <>
+      <rect width="400" height="260" fill="#efe6d2" />
+      <rect x="40" y="170" width="320" height="22" rx="4" fill="#7a5a3a" />
+      <ellipse cx="200" cy="168" rx="150" ry="30" fill="#f8f4ea" />
+      <g>
+        <rect x="110" y="120" width="70" height="34" rx="12" fill="#fbf8f0" />
+        <path d="M100 126q50-26 90 0l-6 18q-38 14-78 0z" fill="#ee7b5f" />
+        <rect x="215" y="120" width="70" height="34" rx="12" fill="#fbf8f0" />
+        <path d="M205 126q50-26 90 0l-6 18q-38 14-78 0z" fill="#f4c26b" />
+      </g>
+      <path d="M312 150a22 22 0 0 1 24-22" fill="none" stroke="#7aa35f" strokeWidth="8" strokeLinecap="round" />
+      <rect x="60" y="64" width="6" height="86" rx="3" fill="#6b4f3b" transform="rotate(14 60 64)" />
+    </>
+  ),
+  bread: () => (
+    <>
+      <rect width="400" height="260" fill="#f0e2c6" />
+      <rect y="176" width="400" height="84" fill="#b98c5e" />
+      <path d="M60 176q0-64 62-64t62 64z" fill="#d79a54" />
+      <path d="M88 150l12 14M120 140l8 20M150 150l-6 16" stroke="#f0cf8f" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="258" cy="156" rx="64" ry="34" fill="#e2ab63" />
+      <path d="M214 148q44 22 88 0" fill="none" stroke="#c28845" strokeWidth="4" />
+      <path d="M338 80q-10 26 0 50M358 76q-10 26 0 50" stroke="#f9f5e8" strokeWidth="4" fill="none" strokeLinecap="round" strokeOpacity=".8" />
+      <rect x="30" y="196" width="340" height="10" fill="#8f6a42" />
+    </>
+  ),
   farm: () => scenes.terrace(),
 }
 

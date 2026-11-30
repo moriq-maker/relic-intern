@@ -54,7 +54,7 @@ export default function ReservationDetail() {
   }
 
   return (
-    <div className="px-4 pb-12 pt-5 sm:px-8">
+    <div className="px-4 pb-12 pt-5">
       <button onClick={() => nav(-1)} className="mb-3 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />戻る</button>
       <div className="mb-4 flex items-center gap-3">
         <h1 className="text-xl font-bold">{formatDate(b.date)} {b.time}</h1>

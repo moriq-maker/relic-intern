@@ -17,7 +17,7 @@ export default function BookComplete() {
   const sum = group.reduce((t, x) => t + x.fare, 0)
 
   return (
-    <div className="mx-auto max-w-xl px-4 pb-16 pt-10 text-center sm:px-8">
+    <div className="mx-auto max-w-xl px-4 pb-16 pt-10 text-center">
       <CheckCircle2 className="mx-auto h-14 w-14 text-primary" />
       <h1 className="mt-4 text-2xl font-bold">{auto ? '予約が確定しました' : '予約を受け付けました'}</h1>
       <p className="mt-2 text-sm text-muted-foreground">予約番号 <b className="text-foreground">{b.code}</b></p>

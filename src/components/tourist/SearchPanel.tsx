@@ -54,7 +54,7 @@ export function SearchPanel({ className }: { className?: string }) {
             <FieldRow icon={<MapPin />} label="目的地" onClick={() => setPicker('to')} invalid={tried && !to}>{to?.name ?? <span className="text-muted-foreground">観光スポット・宿を選ぶ</span>}</FieldRow>
             <FieldRow icon={<Calendar />} label="乗車日"><input type="date" min={min} max={max} value={draft.date} onChange={(e) => patch({ date: e.target.value || draft.date, time: undefined })} className="w-full bg-transparent" /></FieldRow>
             <FieldRow icon={<Users />} label="人数"><select value={draft.passengers} onChange={(e) => patch({ passengers: Number(e.target.value), time: undefined })} className="w-full bg-transparent">{[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}名</option>)}</select></FieldRow>
-            <label className="flex items-center gap-2 pt-1 text-sm"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked })} className="h-4 w-4 accent-[hsl(174_82%_30%)]" />帰りの送迎も予約する（往復）</label>
+            <label className="flex items-center gap-2 pt-1 text-sm"><input type="checkbox" checked={draft.returnEnabled} onChange={(e) => patch({ returnEnabled: e.target.checked })} className="h-4 w-4 accent-primary" />帰りの送迎も予約する（往復）</label>
           </>
         ) : (
           <>
