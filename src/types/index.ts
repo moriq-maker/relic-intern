@@ -11,6 +11,7 @@ export type PlaceCategory = 'station' | 'sightseeing' | 'restaurant' | 'lodging'
 export type SceneKind =
   | 'sea' | 'lighthouse' | 'harbor' | 'terrace' | 'rail' | 'station'
   | 'cafe' | 'onsen' | 'inn' | 'forest' | 'food' | 'farm'
+  | 'ryokan' | 'kominka' | 'tent' | 'hotel' | 'sushi' | 'bread'
 
 export interface Area {
   id: string

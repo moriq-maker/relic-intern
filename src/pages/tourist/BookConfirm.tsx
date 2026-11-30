@@ -129,7 +129,7 @@ export default function BookConfirm() {
             <p className="mt-1 text-muted-foreground">各送迎の24時間前まで無料。それ以降は、その送迎の運賃の50%をいただきます。</p>
           </section>
           <label className="flex items-start gap-3 text-sm">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 accent-[hsl(174_82%_30%)]" />
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 accent-primary" />
             <span>上記の内容と、運行事業者が予約を承認した時点で確定することに同意します。</span>
           </label>
           {error && (

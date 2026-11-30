@@ -17,7 +17,7 @@ export default function MyPage() {
     { Icon: HelpCircle, label: 'ご利用ガイド・お問い合わせ', sub: '' },
   ]
   return (
-    <div className="px-4 pt-6 sm:px-8">
+    <div className="px-4 pt-6">
       <div className="mb-6 flex items-center gap-4">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-2xl font-bold text-primary">{me.name.slice(0, 1)}</span>
         <div>
