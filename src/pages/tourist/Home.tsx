@@ -13,7 +13,7 @@ import { useCurrentTourist } from '@/hooks/data'
 import type { PlaceCategory } from '@/types'
 import type { ReactNode } from 'react'
 
-const KEYWORDS = ['灯台', '朝市', '棚田', '温泉', 'グランピング', '古民家', '海鮮', 'いすみ鉄道']
+const KEYWORDS = ['灯台', '朝市', '海鮮', '海水浴', 'グランピング', '古民家', 'サウナ', '酒蔵']
 
 function Section({ icon, title, to, children }: { icon: ReactNode; title: string; to: string; children: ReactNode }) {
   return (
@@ -109,7 +109,7 @@ export default function Home() {
           ))}
         </ol>
       </section>
-      <p className="mx-4 mt-8 rounded bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground lg:mx-0">送迎は各エリアの自治体・NPO・運行事業者が運営します。地方シャトルは、予約と配車の管理を支援するプラットフォームです。表示されている施設・料金・運行状況はデモ用のサンプルで、実際の内容とは異なります。</p>
+      <p className="mx-4 mt-8 rounded bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground lg:mx-0">送迎は各エリアの自治体・NPO・運行事業者が運営します。地方シャトルは、予約と配車の管理を支援するプラットフォームです。掲載の施設は実在しますが、各施設との提携はありません。料金・空室・運行状況はデモ用のサンプルで、実際の内容とは異なります。</p>
     </div>
   )
 }

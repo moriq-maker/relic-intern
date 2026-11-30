@@ -101,7 +101,7 @@ export default function TouristLayout() {
             <div key={t as string}><p className="mb-3 font-bold">{t as string}</p><ul className="space-y-2 text-muted-foreground">{(items as string[]).map((i) => <li key={i}>{i}</li>)}</ul></div>
           ))}
         </div>
-        <p className="border-t bg-card py-4 text-center text-xs text-muted-foreground">表示される施設・料金・運行状況はデモ用のサンプルです。実際の内容とは異なります。{USE_PHOTOS && <Link to="/credits" className="ml-3 underline">写真の出典</Link>}</p>
+        <p className="border-t bg-card py-4 text-center text-xs text-muted-foreground">掲載の施設は実在しますが、提携はありません。料金・空室・運行状況はデモ用のサンプルで、実際とは異なります。{USE_PHOTOS && <Link to="/credits" className="ml-3 underline">写真の出典</Link>}</p>
       </footer>
 
       {/* スマホ: 下部タブ */}

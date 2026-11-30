@@ -2,9 +2,9 @@
 import type { Place } from '@/types'
 import { cn } from '@/lib/utils'
 
-const B = { latMax: 35.32, latMin: 35.24, lngMin: 140.28, lngMax: 140.45 }
+const B = { latMax: 35.34, latMin: 35.21, lngMin: 140.27, lngMax: 140.44 }
 const W = 800
-const H = 520
+const H = 700
 const proj = (p: Pick<Place, 'lat' | 'lng'>) => ({
   x: ((p.lng - B.lngMin) / (B.lngMax - B.lngMin)) * W,
   y: ((B.latMax - p.lat) / (B.latMax - B.latMin)) * H,
@@ -47,17 +47,9 @@ export function MockMap({
     <div className={cn('relative overflow-hidden rounded-lg border bg-[#e9efe4]', className)}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="img" aria-label="地図（デモ表示）">
         <rect width={W} height={H} fill="#e9efe4" />
-        <path d="M0 330q140-50 260-10t210-70 330-20v290H0z" fill="#dfe8d6" />
-        <path d="M800 0L790 40 765 90 730 200 700 300 672 400 655 470 650 520H800z" fill="#bcd8e0" />
-        <g fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M40 470C200 440 330 430 420 400S600 300 680 260 740 120 740 90" />
-          <path d="M40 150C160 190 260 260 330 330S470 450 650 465" />
-          <path d="M240 520C260 420 300 300 330 330" />
-        </g>
-        <g fill="none" stroke="#d6dccf" strokeWidth="2">
-          <path d="M40 470C200 440 330 430 420 400S600 300 680 260 740 120 740 90" />
-          <path d="M40 150C160 190 260 260 330 330S470 450 650 465" />
-        </g>
+        <path d="M0 0h130q-40 70-20 140T0 210z" fill="#cfdcc4" />
+        <path d="M0 420q160-60 300-20t230-90 270-30v420H0z" fill="#dfe8d6" />
+        <path d="M800 0 L762 0 L725 162 L696 296 L659 420 L626 512 L574 619 L541 700 L541 700 L800 700 Z" fill="#bcd8e0" />
         <path d="M0 0h110q-30 60-20 120T0 180z" fill="#cfdcc4" />
         {route && (
           <>
